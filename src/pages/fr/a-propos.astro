@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'fr';
+---
+<PageLayout title="Bourses d’études : qui publie les calculateurs Calcul Bourse" description="Qui publie Calcul Bourse, d’où viennent nos chiffres sur les bourses de France, de Belgique, du Québec et de Suisse, et comment nous signaler une erreur." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'À propos', path: route('about', lang) }])]} breadcrumbs={[{ label: 'À propos' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">À propos de Calcul Bourse</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Calcul Bourse est publié par {AUTHOR_NAME}, éditeur indépendant établi en France. Le site répond aux questions que se posent étudiants et parents avant une demande de bourse dans un pays francophone : sommes-nous sous le plafond, combien peut-on toucher, avant quelle date faut-il déposer la demande ?</p>
+    <h2>Pourquoi ce site</h2>
+    <p>Les simulateurs officiels donnent une réponse à la fois et expliquent peu. Les règles sont dans des arrêtés, des circulaires et des brochures qui changent chaque année. Nous les lisons, nous en tirons des calculateurs et nous montrons chaque étape : les points qui fixent un échelon CROUS, le revenu auquel un échelon se perd, le coefficient K d’une allocation d’études belge, le partage entre prêt et bourse au Québec.</p>
+    <h2>D’où viennent les chiffres</h2>
+    <p>France : les deux arrêtés du 26 mars 2026 (Journal officiel du 10 avril 2026) et la circulaire du 13 février 2026. Fédération Wallonie-Bruxelles : l’arrêté du Gouvernement du 10 février 2022, le décret-programme du 5 juin 2026 et les pages 2026-2027 de la Direction des allocations d’études. Québec : la brochure « Une aide à votre portée 2026-2027 » de l’Aide financière aux études et Québec.ca. Suisse : les lois cantonales de Genève, du Valais et de Fribourg. Tout a été lu le {displayDate(P.retrieved_at, 'fr-FR')} et chaque page cite ses sources ; voir la <a href={route('method', lang)}>méthode</a>.</p>
+    <h2>Ce que nous ne sommes pas</h2>
+    <p>{AUTHOR_NAME} n’est ni le CROUS, ni la Direction des allocations d’études, ni l’Aide financière aux études, ni un office cantonal des bourses. Nous ne déposons aucune demande et ne conseillons pas de cas individuels. Nos résultats sont des estimations ; seule compte la décision que vous recevez.</p>
+    <h2>Financement et données</h2><p>Le site est gratuit et sans inscription. Aucune commission, aucun lien d’affiliation, aucune offre de prêt ou de banque. Le calcul se fait dans votre navigateur : rien de ce que vous tapez n’est envoyé.</p>
+    <h2>Nous écrire</h2><p>Un montant a changé, un résultat diffère de votre notification, une règle est mal résumée : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Voir aussi la <a href={route('editorial', lang)}>politique éditoriale</a> et les <a href={route('terms', lang)}>mentions légales</a>.</p>
+    <p class="text-sm text-navy-700">Valeurs lues le <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'fr-FR')}</time>.</p>
+  </div>
+</PageLayout>

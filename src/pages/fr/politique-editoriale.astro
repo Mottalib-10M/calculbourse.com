@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'fr';
+---
+<PageLayout title="Politique éditoriale de Calcul Bourse : sources et erreurs" description="D’où viennent les chiffres des bourses françaises, belges, québécoises et suisses, qui en répond, à quel rythme ils sont vérifiés et ce que nous faisons après une erreur." lang={lang} noindex={true} breadcrumbs={[{ label: 'Politique éditoriale' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Politique éditoriale et corrections</h1>
+    <p>Un plafond faux, c’est une famille qui ne dépose pas sa demande, ou qui compte sur un argent qui ne viendra pas. Voici d’où viennent nos chiffres et ce que nous faisons quand l’un d’eux est faux.</p>
+    <h2>Responsabilité</h2><p>{AUTHOR_NAME} répond de chaque valeur, de chaque calcul et de chaque règle résumée sur {SITE_NAMES[lang]}. Un chiffre qui ne correspond pas à sa référence peut être signalé à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Sources officielles seulement</h2>
+    <ul>
+      <li><strong>France :</strong> arrêtés publiés au Journal officiel et circulaire publiée au Bulletin officiel du ministère de l’Enseignement supérieur.</li>
+      <li><strong>Fédération Wallonie-Bruxelles :</strong> arrêtés et décrets publiés au Moniteur belge, pages de la Direction des allocations d’études.</li>
+      <li><strong>Québec :</strong> brochure de l’année de l’Aide financière aux études et pages de Québec.ca.</li>
+      <li><strong>Suisse :</strong> lois et règlements cantonaux tirés des recueils officiels.</li>
+    </ul>
+    <p>Aucune valeur ne vient d’un forum, d’un blog ou d’un autre calculateur. Un chiffre que nous avons dû déduire, comme le coefficient d’indexation belge, est présenté comme une estimation, avec sa méthode.</p>
+    <h2>Aucune recommandation, aucune commission</h2><p>Nous ne recommandons ni banque, ni organisme de prêt, ni service d’accompagnement, et personne n’a payé pour être cité. Aucun lien d’affiliation.</p>
+    <h2>Contrôles avant publication</h2><p>Plafonds, montants et formules sont couverts par des tests, dont certains reprennent les exemples chiffrés des brochures officielles ; une mise à jour qui les fait échouer n’est pas publiée.</p>
+    <h2>Calendrier de mise à jour</h2><p>Les valeurs sont relues à la publication des barèmes de l’année (au printemps en France, l’été en Belgique et au Québec) et au moins tous les {REVIEW_CYCLE_MONTHS} mois ; la date de lecture figure sur chaque page.</p>
+    <h2>Traitement des erreurs</h2>
+    <ol><li>Vérification sur la source.</li><li>Correction du fichier de paramètres, ajout d’un test.</li><li>Nouvelle date sur les pages concernées.</li></ol>
+    <p>Voir aussi la <a href={route('method', lang)}>méthode</a>. Version : {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

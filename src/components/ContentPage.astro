@@ -1,0 +1,73 @@
+---
+/**
+ * Rendu d'un guide ou d'une page outil défini dans `src/content/`. Ordre (RECETTE §9.3, §21) :
+ * H1 et chapeau ; page outil : l'outil, puis le bloc citable replié ; guide : le bloc citable, puis
+ * le mini-simulateur, puis le corps. FAQ, pages associées, sources et encart auteur viennent du
+ * PageLayout, avec la FAQ affichée et balisée depuis la même liste (§7).
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById, PAGES } from '../lib/guides';
+import { getSpec } from '../lib/mini-specs';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+// Ordre d'affichage : outil ou résumé, corps, FAQ.
+const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
+const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
+if (page.tool) jsonLd.push(webApplicationSchema({ name: x.h1, description: x.description, path, lang }));
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
+const methodHref = route('method', lang);
+/** Lien sous l'outil : la page suivante du parcours (`miniHref`), sinon l'accueil (les autres pays). */
+const cible = page.miniHref ?? 'home';
+const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+const miniCta = cible === 'home' ? (lang === 'fr' ? 'Comparer avec la Belgique, le Québec et la Suisse' : 'Compare with Belgium, Quebec and Switzerland') : label(cible, lang);
+// Trame 2026-11-26 (§9.3, check-simulateurs) : un outil déjà posé ailleurs devient, dans le texte, un lien vers sa page.
+const pageOutil = (kind: string) => PAGES.find((p) => p.tool && p.mini === kind)?.id ?? 'home';
+const fr = lang === 'fr';
+const signature = fr ? ', éditeur indépendant : ni le CROUS, ni la FWB, ni l’AFE, sans commission.' : ', independent publisher: not the CROUS, the FWB or the AFE, no commission.';
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+  <article>
+    <div class="hero">
+    <header class="mb-4">
+      <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
+    </header>
+    {page.tool && page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} cta={miniCta} defaults={page.outil as Record<string, number> | undefined} /></div>}
+    {!page.tool && page.mini && <MiniSim client:load kind={page.mini} lang={lang} href={miniHref} cta={miniCta} defaults={page.outil as Record<string, number> | undefined} />}
+    </div>
+    {page.tool && page.mini ? (
+      <>
+        {x.sousOutil && <div class="prose prose-slate mb-4 max-w-none"><Fragment set:html={x.sousOutil(H)} /></div>}
+        <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3 mt-6" />
+        <p class="mb-10 text-sm text-navy-700">{fr ? 'Site publié par' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{signature} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+      </>
+    ) : (
+      <>
+        <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
+        <p class="mb-8 text-sm text-navy-700">{fr ? 'Site publié par' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{signature} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+      </>
+    )}
+  </article>
+  {/* Trame 2026-11-26 (§5) : à l'écran le titre, la réponse et l'outil ; l'explication et les tableaux, repliés. */}
+  <Fragment slot="fond">
+    {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <p class="mini-bloc"><a href={route(pageOutil(p), lang)} class="font-semibold text-accent-700 underline">{getSpec(p, lang).title} →</a></p>)}
+  </Fragment>
+</PageLayout>

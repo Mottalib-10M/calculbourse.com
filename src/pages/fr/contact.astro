@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'fr';
+---
+<PageLayout title="Contacter Calcul Bourse : erreurs, méthode et intégration" description="Écrire à l’éditeur de Calcul Bourse pour signaler un plafond ou un montant qui a changé, une règle mal résumée, une question de méthode, ou pour intégrer le calculateur." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>Une adresse, lue chaque semaine : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nous ne sommes ni le CROUS, ni la Direction des allocations d’études, ni l’Aide financière aux études : les questions sur votre dossier vont à ces organismes.</p>
+    <h2>Signaler une erreur</h2>
+    <p>Indiquez la valeur et la référence qui a changé (arrêté, circulaire, brochure), ou envoyez le lien du calculateur. N’envoyez ni avis d’impôt, ni numéro d’identité, ni notification : nous n’en avons pas besoin. La marche à suivre est dans la <a href={route('editorial', lang)}>politique éditoriale</a>.</p>
+    <h2>Intégrer le calculateur</h2>
+    <p>Lycées, associations étudiantes, conseillers d’orientation et blogs peuvent intégrer gratuitement le calculateur avec un iframe. Le code est sur la page <a href={route('widget', lang)}>Intégrer le calculateur</a>.</p>
+    <h2>Éditeur</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} est responsable du contenu de {SITE_NAMES[lang]} ; le détail figure dans les <a href={route('terms', lang)}>mentions légales</a>. Mis à jour : {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

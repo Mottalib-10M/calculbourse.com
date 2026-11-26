@@ -1,0 +1,655 @@
+{
+ "_lisezmoi": "Tous les paramètres légaux du site vivent ici — jamais en dur dans le code (RECETTE-SITE.md §4). Renommer en params-<année>.json à chaque millésime. Chaque valeur doit être relue sur la source officielle citée avant d'être écrite, et retrieved_at mis à jour ce jour-là. Chaque source porte \"published\" (date de publication de la page ou du texte, omise si la source n'en affiche pas : le site écrit alors « sans date ») ; \"retrieved\" la date de lecture si elle diffère de retrieved_at (MASTERFACTORY §17.9). Le gabarit part avec \"sources\": {} (aucune fausse adresse : les URL fictives exemple.gouv.xx étaient signalées par check-sources, 2026-11-25) ; ajouter une entrée par source sur le modèle de _modele_source, adresse https réelle de la page officielle.",
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-09-01",
+ "valid_to": "2027-08-31",
+ "sources": {
+  "frTaux": {
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053788130",
+   "label": {
+    "fr": "Arrêté du 26 mars 2026 fixant les taux des bourses d'enseignement supérieur du ministère chargé de l'enseignement supérieur pour l'année universitaire 2026-2027 (JORF n° 85 du 10 avril 2026)",
+    "en": "French order of 26 March 2026 setting higher-education grant rates for 2026-2027 (Journal officiel no. 85, 10 April 2026)"
+   },
+   "published": "2026-04-10"
+  },
+  "frPlafonds": {
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053788150",
+   "label": {
+    "fr": "Arrêté du 26 mars 2026 fixant les plafonds de ressources relatifs aux bourses d'enseignement supérieur pour l'année universitaire 2026-2027 (JORF n° 85 du 10 avril 2026)",
+    "en": "French order of 26 March 2026 setting the income ceilings for higher-education grants for 2026-2027 (Journal officiel no. 85, 10 April 2026)"
+   },
+   "published": "2026-04-10"
+  },
+  "frCirculaire": {
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%209%20du%2026%20f%C3%A9vrier%202026-480515.pdf",
+   "label": {
+    "fr": "Circulaire du 13 février 2026 relative aux modalités d'attribution des bourses d'enseignement supérieur sur critères sociaux 2026-2027 (Bulletin officiel n° 9 du 26 février 2026)",
+    "en": "Circular of 13 February 2026 on the award rules for need-based higher-education grants 2026-2027 (Bulletin officiel no. 9, 26 February 2026)"
+   },
+   "published": "2026-02-26"
+  },
+  "frSp": {
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F12214",
+   "label": {
+    "fr": "Service-public.gouv.fr — Bourse sur critères sociaux de l'enseignement supérieur (vérifié le 10 avril 2026)",
+    "en": "Service-public.gouv.fr — Need-based higher-education grant (checked 10 April 2026)"
+   },
+   "published": "2026-04-10"
+  },
+  "beAccueil": {
+   "url": "https://allocations-etudes.cfwb.be/",
+   "label": {
+    "fr": "Fédération Wallonie-Bruxelles — Direction des allocations d'études : demande 2026-2027",
+    "en": "Wallonia-Brussels Federation — Study allowance office: 2026-2027 applications"
+   }
+  },
+  "beSup": {
+   "url": "https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur",
+   "label": {
+    "fr": "Fédération Wallonie-Bruxelles — Conditions pour l'enseignement supérieur 2026-2027",
+    "en": "Wallonia-Brussels Federation — Conditions for higher education 2026-2027"
+   }
+  },
+  "beSec": {
+   "url": "https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-secondaire",
+   "label": {
+    "fr": "Fédération Wallonie-Bruxelles — Conditions pour l'enseignement secondaire 2026-2027",
+    "en": "Wallonia-Brussels Federation — Conditions for secondary school 2026-2027"
+   }
+  },
+  "beMontant": {
+   "url": "https://allocations-etudes.cfwb.be/conditions-et-montant/allocation-detudes-montant",
+   "label": {
+    "fr": "Fédération Wallonie-Bruxelles — Montant de l'allocation d'études",
+    "en": "Wallonia-Brussels Federation — Amount of the study allowance"
+   }
+  },
+  "beMinerval": {
+   "url": "https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur/minerval",
+   "label": {
+    "fr": "Fédération Wallonie-Bruxelles — Minerval 2026-2027",
+    "en": "Wallonia-Brussels Federation — Tuition fee (minerval) 2026-2027"
+   }
+  },
+  "beAgcf": {
+   "url": "https://allocations-etudes.cfwb.be/fileadmin/sites/dape/uploads/Document/AGCF_du_10_02_2022_-_Condition_peu_aisee.pdf",
+   "label": {
+    "fr": "Arrêté du Gouvernement de la Communauté française du 10 février 2022 fixant la condition peu aisée et les montants des allocations d'études",
+    "en": "French Community government order of 10 February 2022 setting the low-income condition and study-allowance amounts"
+   },
+   "published": "2022-03-23"
+  },
+  "beDecret": {
+   "url": "https://allocations-etudes.cfwb.be/fileadmin/sites/dape/uploads/Document/Decret_prog_MB240626.pdf",
+   "label": {
+    "fr": "Décret-programme du 5 juin 2026 (Moniteur belge du 24 juin 2026), titre relatif au minerval",
+    "en": "Programme decree of 5 June 2026 (Belgian Official Gazette, 24 June 2026), tuition-fee provisions"
+   },
+   "published": "2026-06-24"
+  },
+  "qcBrochure": {
+   "url": "https://cdn-contenu.quebec.ca/cdn-contenu/enseignement-superieur/aide-financiere-etudes/prets-bourses/annee-en-cours/0000-aide-votre-portee-2026-2027.pdf",
+   "label": {
+    "fr": "Aide financière aux études du Québec — Une aide à votre portée 2026-2027 (Programme de prêts et bourses)",
+    "en": "Quebec Student Financial Assistance — Une aide à votre portée 2026-2027 (Loans and Bursaries Program brochure)"
+   }
+  },
+  "qcCalcul": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes/prets-bourses-temps-plein/calcul/calcul-aide-financiere",
+   "label": {
+    "fr": "Québec.ca — Calcul de l'aide financière (prêts et bourses à temps plein)",
+    "en": "Québec.ca — How full-time loans and bursaries are calculated"
+   }
+  },
+  "qcContribution": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes/prets-bourses-temps-plein/calcul/contribution",
+   "label": {
+    "fr": "Québec.ca — Contribution de l'étudiant et des parents",
+    "en": "Québec.ca — Student and parental contribution"
+   }
+  },
+  "qcConditions": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes/prets-bourses-temps-plein/conditions-admissibilite",
+   "label": {
+    "fr": "Québec.ca — Conditions d'admissibilité au Programme de prêts et bourses",
+    "en": "Québec.ca — Eligibility for the Loans and Bursaries Program"
+   }
+  },
+  "qcRembourser": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes/remboursement/rembourser-pret",
+   "label": {
+    "fr": "Québec.ca — Rembourser votre prêt étudiant",
+    "en": "Québec.ca — Repaying your student loan"
+   }
+  },
+  "qcRemise": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes/remboursement/remise-dette",
+   "label": {
+    "fr": "Québec.ca — Programme de remise de dette",
+    "en": "Québec.ca — Debt remission program"
+   }
+  },
+  "qcDiffere": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes/remboursement/remboursement-differe",
+   "label": {
+    "fr": "Québec.ca — Remboursement différé",
+    "en": "Québec.ca — Deferred repayment"
+   }
+  },
+  "chGE": {
+   "url": "https://silgeneve.ch/legis/data/rsg_c1_20.htm",
+   "label": {
+    "fr": "Genève — Loi sur les bourses et prêts d'études (LBPE, C 1 20)",
+    "en": "Geneva — Act on study grants and loans (LBPE, C 1 20)"
+   },
+   "published": "2023-01-14"
+  },
+  "chVS": {
+   "url": "https://lex.vs.ch/app/fr/texts_of_law/416.100",
+   "label": {
+    "fr": "Valais — Ordonnance sur les bourses et prêts d'études (416.100)",
+    "en": "Valais — Ordinance on study grants and loans (416.100)"
+   },
+   "published": "2023-07-01"
+  },
+  "chFR": {
+   "url": "https://bdlf.fr.ch/app/fr/texts_of_law/44.11",
+   "label": {
+    "fr": "Fribourg — Règlement sur les bourses et les prêts d'études (44.11)",
+    "en": "Fribourg — Regulation on study grants and loans (44.11)"
+   },
+   "published": "2026-08-17"
+  },
+  "chVD": {
+   "url": "https://www.vd.ch/formation/aides-financieres-aux-etudes-et-a-la-formation-professionnelle-bourses-ou-prets/informations-principales",
+   "label": {
+    "fr": "Canton de Vaud — Aides financières aux études : informations principales",
+    "en": "Canton of Vaud — Study financial aid: key information"
+   }
+  }
+ },
+ "_modele_source": {
+  "url": "<adresse https exacte de la page officielle>",
+  "label": {
+   "fr": "Administration — intitulé exact de la page ou du texte",
+   "en": "Authority — exact title of the page or legal text"
+  },
+  "published": "AAAA-MM-JJ"
+ },
+ "exemple": {
+  "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : chaque outil et chaque mini-simulateur part de ces valeurs (def: P.exemple.valeurs.<champ>), sur toutes les pages. Seule la valeur du seuil propre à la page change, et la mention d'exemple le dit. `description` : ce que suppose l'exemple, une phrase par langue (« Example for a single person earning £32,000 »).",
+  "description": {
+   "fr": "Exemple pour Léa, 19 ans, en 2e année d'études supérieures à 120 km de chez ses parents, qui vivent en couple avec un autre enfant, lycéen",
+   "en": "Example for Léa, 19, in her second year of higher education 120 km from her parents, a couple with one other child still at school"
+  },
+  "valeurs": {
+   "revenuEur": 30000,
+   "revenuCad": 70000,
+   "distance": 120,
+   "enfants": 2,
+   "autresEnfants": 1,
+   "age": 19,
+   "droitsUtilises": 1,
+   "ects": 60,
+   "mois": 8,
+   "revenuEmploi": 5000,
+   "droitsScolarite": 3000,
+   "tauxPrefere": 4.5,
+   "annees": 10
+  },
+  "_hypotheses": "droitsScolarite (droits facturés par l'établissement québécois, par année) et tauxPrefere (taux préférentiel du jour, %) sont des hypothèses d'exemple, pas des valeurs publiées : le lecteur tape les siennes."
+ },
+ "annee": "2026-2027",
+ "_nota": "Année universitaire 2026-2027 (France, Belgique FWB), année d'attribution 2026-2027 (Québec). 2027-2028 : aucun barème publié au 2026-11-26.",
+ "fr": {
+  "echelons": [
+   "0 bis",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "plafonds": [
+   [
+    35086,
+    23850,
+    19281,
+    17034,
+    14829,
+    12667,
+    7992,
+    265
+   ],
+   [
+    38966,
+    26500,
+    21423,
+    18921,
+    16472,
+    14077,
+    8872,
+    530
+   ],
+   [
+    42877,
+    29150,
+    23564,
+    20818,
+    18126,
+    15476,
+    9773,
+    795
+   ],
+   [
+    46767,
+    31800,
+    25705,
+    22716,
+    19758,
+    16875,
+    10653,
+    1060
+   ],
+   [
+    50668,
+    34450,
+    27846,
+    24603,
+    21412,
+    18285,
+    11533,
+    1325
+   ],
+   [
+    54569,
+    37111,
+    29998,
+    26500,
+    23066,
+    19695,
+    12434,
+    1590
+   ],
+   [
+    58459,
+    39761,
+    32139,
+    28376,
+    24709,
+    21105,
+    13324,
+    1855
+   ],
+   [
+    62360,
+    42411,
+    34280,
+    30274,
+    26352,
+    22514,
+    14215,
+    2120
+   ],
+   [
+    66261,
+    45061,
+    36422,
+    32171,
+    28005,
+    23914,
+    15094,
+    2385
+   ],
+   [
+    70151,
+    47700,
+    38563,
+    34058,
+    29648,
+    25323,
+    15985,
+    2650
+   ],
+   [
+    74052,
+    50361,
+    40704,
+    35955,
+    31291,
+    26733,
+    16865,
+    2915
+   ],
+   [
+    77952,
+    53011,
+    42835,
+    37853,
+    32955,
+    28132,
+    17755,
+    3180
+   ],
+   [
+    81843,
+    55650,
+    44976,
+    39739,
+    34588,
+    29542,
+    18645,
+    3445
+   ],
+   [
+    85743,
+    58300,
+    47117,
+    41637,
+    36231,
+    30952,
+    19525,
+    3710
+   ],
+   [
+    89634,
+    60971,
+    49269,
+    43513,
+    37895,
+    32362,
+    20426,
+    3975
+   ],
+   [
+    93545,
+    63611,
+    51410,
+    45410,
+    39538,
+    33772,
+    21317,
+    4240
+   ],
+   [
+    97435,
+    66261,
+    53551,
+    47308,
+    41170,
+    35181,
+    22196,
+    4505
+   ],
+   [
+    101347,
+    68911,
+    55692,
+    49195,
+    42824,
+    36581,
+    23087,
+    4770
+   ]
+  ],
+  "taux": [
+   1454,
+   2163,
+   3071,
+   3828,
+   4587,
+   5212,
+   5506,
+   6335
+  ],
+  "tauxEte": [
+   1745,
+   2596,
+   3685,
+   4594,
+   5504,
+   6254,
+   6607,
+   7602
+  ],
+  "mensualites": 10,
+  "mensualitesEte": 12,
+  "outreMer": 300,
+  "outreMerEte": 360,
+  "merite": 900,
+  "meriteMax": 3,
+  "mobiliteMois": 400,
+  "mobiliteMoisMax": 10,
+  "revenusAnnee": 2024,
+  "avisAnnee": 2025,
+  "distance": [
+   [
+    30,
+    1
+   ],
+   [
+    250,
+    2
+   ],
+   [
+    3500,
+    3
+   ],
+   [
+    13000,
+    4
+   ]
+  ],
+  "ptsEnfant": 2,
+  "ptsEnfantSup": 4,
+  "ptsHandicap": 4,
+  "ptsAidant": 4,
+  "ptsMax": 17,
+  "ageMax1re": 28,
+  "ageMax": 35,
+  "ageMaxHandicap": 40,
+  "droitsMax": 7,
+  "droitsLicence": 5,
+  "ectsParDroit": {
+   "3": 60,
+   "4": 120,
+   "5": 120,
+   "6": 180,
+   "7": 180
+  },
+  "dseDebut": "2026-03-01",
+  "dseFin": "2026-05-31",
+  "dossierComplet": "2026-10-31",
+  "derniereDemande": "2026-12-31",
+  "versementAnticipe": "2026-08-25",
+  "reexamenBaisse": 0.15,
+  "reexamenAvant": "2027-03-01"
+ },
+ "be": {
+  "revenusAnnee": 2024,
+  "avertissementAnnee": 2025,
+  "supPlafonds": [
+   28181.07,
+   36850.51,
+   44981.11,
+   52564.1,
+   59608.27,
+   66652.44
+  ],
+  "supPar": 7044.17,
+  "secPlafonds": [
+   25500.36,
+   34001.91,
+   41969.07,
+   49406.38,
+   56313.65,
+   63220.92
+  ],
+  "secPar": 6907.27,
+  "modeste": 8000,
+  "intermediaire": 17000,
+  "minerval": {
+   "boursier": 0,
+   "modeste": 374,
+   "intermediaire": 835,
+   "plein": 1194
+  },
+  "patrimoine": 1260.81,
+  "coef": 1.34,
+  "_coef": "Coefficient d'indexation 2026-2027 déduit des montants officiels : 28 181,07 / 21 030,65 (plafond 0 personne à charge), 25 500,36 / 19 030,12 (secondaire), 1 260,81 / 940,90 (patrimoine) valent tous 1,34. AGCF du 10.2.2022 art. 14 : tous les montants sont indexés sur l'indice santé de mai (base mai 2016).",
+  "baseMaxSup": {
+   "externeAF": 2116.61,
+   "externe": 2650.76,
+   "kotAF": 3852.6,
+   "kot": 4370.07
+  },
+  "baseMaxSec": {
+   "externe": 437.33,
+   "interne": 1131.74
+  },
+  "basePlanchers": [
+   3927.49,
+   5234.25,
+   6355.9,
+   7477.55,
+   8599.2
+  ],
+  "basePlancherPar": 1121.65,
+  "baseComplDistance": 120,
+  "baseComplAbonnement": 50,
+  "distanceKm": 20,
+  "montantMin": 90,
+  "montantMax": 6000,
+  "demandeDebut": "2026-07-01",
+  "demandeFin": "2026-10-31",
+  "demandeTardive": "2027-01-31",
+  "acompte": 50,
+  "delaiPaiementJours": 30,
+  "contributionNonEligible": 4175,
+  "forfaitaireRatio": 1.5,
+  "codesPac": [
+   "1030",
+   "1032",
+   "1034/1036",
+   "1043"
+  ]
+ },
+ "qc": {
+  "subsistance": {
+   "parents": 663,
+   "hors": 1416
+  },
+  "materiel": {
+   "fp": 236,
+   "preu": 236,
+   "tech": 268,
+   "univ": 511
+  },
+  "droitsMaxPeriode": 6000,
+  "pretMois": {
+   "fp": 259,
+   "preu": 284,
+   "tech": 284,
+   "univ": 393,
+   "cycles23": 518
+  },
+  "revenuProtegeMois": 1800,
+  "exBase": 0.3,
+  "exSupp": 0.05,
+  "exSuppSans": 0.35,
+  "exSuppSansMax": 0.7,
+  "taux": 0.5,
+  "tauxPremiere": 0.4,
+  "reductionMois": 380,
+  "exEnfant": 3804,
+  "tableCouple": [
+   75000,
+   102000,
+   112000,
+   125000
+  ],
+  "tableMono": [
+   65000,
+   92000,
+   102000,
+   115000
+  ],
+  "tableTaux": [
+   0.19,
+   0.29,
+   0.39,
+   0.49
+  ],
+  "aideMax": {
+   "fp": 18415,
+   "preu": 18415,
+   "tech": 18415,
+   "univ": 23033,
+   "cycles23": 23033
+  },
+  "remise": 0.15,
+  "marge": 0.005,
+  "graceMois": 6,
+  "differeMois": 6,
+  "differeMax": 60,
+  "remiseDelaiAns": 3,
+  "endettement": {
+   "fp": 22000,
+   "preu": 16000,
+   "tech": 23000,
+   "univ1Court": 30000,
+   "univ1Long": 36000,
+   "univ2Court": 42000,
+   "univ2Long": 48000,
+   "univ3": 55000
+  },
+  "differeAnsMax": 10,
+  "exempleBrochure": {
+   "_": "Exemple de Gabriel, brochure 2026-2027 §5.1 (p. 23)",
+   "depenses": 11850,
+   "contribution": 437,
+   "mois": 8,
+   "pret": 3144,
+   "bourse": 8269
+  },
+  "revenusAnnee": 2025
+ },
+ "ch": {
+  "GE": {
+   "max2": 12000,
+   "max3": 16000,
+   "enfant": 4000,
+   "min": 500,
+   "delai": {
+    "fr": "au plus tard 6 mois après le début de l'année de formation",
+    "en": "no later than 6 months after the start of the school year"
+   },
+   "src": "chGE"
+  },
+  "VS": {
+   "max2": 12000,
+   "max3": 16000,
+   "enfant": 4000,
+   "min": 500,
+   "delai": {
+    "fr": "du 1er juillet au 31 décembre (année ou semestre d'automne), au 30 avril (semestre de printemps)",
+    "en": "1 July to 31 December (full year or autumn term), 30 April (spring term)"
+   },
+   "src": "chVS"
+  },
+  "FR": {
+   "max2": 12000,
+   "max3": 16000,
+   "enfant": 4000,
+   "min": 600,
+   "delai": {
+    "fr": "pas de bourse pour une demande faite dans les 2 derniers mois de cours",
+    "en": "no grant for an application made in the last 2 months of classes"
+   },
+   "src": "chFR"
+  }
+ }
+}

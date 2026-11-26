@@ -1,0 +1,20 @@
+{
+ "accent": "#1F3A93",
+ "symbol": "CB",
+ "variants": [
+  {
+   "file": "og-fr.png",
+   "title": "Bourses d'études 2026-2027\néchelon, montant, date limite",
+   "subtitle": "CROUS · allocation d'études FWB · minerval · prêts et bourses Québec",
+   "badge": "Barèmes officiels, sourcés",
+   "brand": "Calcul Bourse"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Student grants 2026-2027\nlevel, amount, deadline",
+   "subtitle": "France CROUS · Belgium FWB · tuition fees · Quebec loans and bursaries",
+   "badge": "Official scales, sourced",
+   "brand": "Calcul Bourse"
+  }
+ ]
+}

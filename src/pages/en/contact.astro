@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Contact Calcul Bourse: errors, method and embedding the tool" description="Write to the publisher of Calcul Bourse to report a ceiling or amount that has changed, a rule summed up wrongly or a method question, or to embed the grant calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not the CROUS, the study-allowance office or Student Financial Assistance: questions about your own file go to them.</p>
+    <h2>Reporting an error</h2>
+    <p>Name the value and the reference that has changed (order, circular, brochure), or send the calculator link. Please send no tax notices, ID numbers or decisions: we do not need them. The procedure is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>Embedding the calculator</h2>
+    <p>Schools, student unions, careers advisers and blogs can embed the calculator for free with an iframe. The code is on <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

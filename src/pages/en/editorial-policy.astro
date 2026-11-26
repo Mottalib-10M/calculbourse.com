@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy of Calcul Bourse: sources, checks, errors" description="Where the figures for French, Belgian, Quebec and Swiss student grants come from, who answers for them, how often they are checked and what we do after an error is found." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong ceiling means a family that does not apply, or one that counts on money that will not come. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every value, every calculation and every rule summed up on {SITE_NAMES[lang]}. A figure that does not match its reference can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources only</h2>
+    <ul>
+      <li><strong>France:</strong> orders published in the Journal officiel and the circular published in the Bulletin officiel of the higher-education ministry.</li>
+      <li><strong>Wallonia-Brussels Federation:</strong> government orders and decrees published in the Moniteur belge, and the study-allowance office’s pages.</li>
+      <li><strong>Quebec:</strong> the Student Financial Assistance brochure for the year and the Québec.ca pages.</li>
+      <li><strong>Switzerland:</strong> cantonal laws and regulations from the official legal databases.</li>
+    </ul>
+    <p>No value comes from a forum, a blog or another calculator. A figure we had to infer, such as the Belgian indexation factor, is labelled as an estimate with its method.</p>
+    <h2>No recommendation, no commission</h2><p>We recommend no bank, lender or coaching service, and no one has paid to be named here. There are no affiliate links.</p>
+    <h2>Checks before publication</h2><p>Ceilings, amounts and formulas are covered by tests, some built on the worked examples in the official brochures; an update that fails them is not published.</p>
+    <h2>Update schedule</h2><p>Values are reread when the new year’s scales are published (spring in France, summer in Belgium and Quebec) and at least every {REVIEW_CYCLE_MONTHS} months; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

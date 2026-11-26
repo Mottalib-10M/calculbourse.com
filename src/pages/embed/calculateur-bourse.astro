@@ -1,0 +1,23 @@
+---
+/** Page insérable (iframe) : l'outil de l'accueil sans navigation. noindex, hors sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bourse d’études 2026-2027 · widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/fr/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <MiniSim client:load kind="accueil" lang="fr" idPrefix="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/fr/`} target="_blank" rel="noopener" class="underline">Calcul Bourse · chiffres</a> {displayDate(P.retrieved_at, 'fr-FR')}</p>
+  </body>
+</html>

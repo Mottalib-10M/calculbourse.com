@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Student grant calculators: who publishes Calcul Bourse" description="Who publishes Calcul Bourse, where the figures for French, Belgian, Quebec and Swiss student grants come from, what we are not, and how to report an error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Calcul Bourse</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Calcul Bourse is published by {AUTHOR_NAME}, an independent publisher based in France. It answers the questions students and parents ask before applying for a grant in a French-speaking country: am I below the ceiling, how much could I get, and by what date must I apply?</p>
+    <h2>Why this site exists</h2>
+    <p>Official simulators give one answer at a time and say little about why. The rules sit in orders, circulars and brochures that change every year. We read them, turn them into calculators and show each step: the points that set a CROUS level, the income at which a level is lost, the K factor behind a Belgian study allowance, the loan and bursary split in Quebec.</p>
+    <h2>Where the figures come from</h2>
+    <p>France: the two orders of 26 March 2026 (Journal officiel of 10 April 2026) and the circular of 13 February 2026. Wallonia-Brussels Federation: the government order of 10 February 2022, the programme decree of 5 June 2026 and the study-allowance office’s 2026-2027 pages. Quebec: the Student Financial Assistance brochure “Une aide à votre portée 2026-2027” and Québec.ca. Switzerland: the cantonal laws of Geneva, Valais and Fribourg. All read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page; see the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not the CROUS, the study-allowance office, Student Financial Assistance or a cantonal grants office. We file no applications and give no individual advice. Our results are estimates; what counts is the decision you receive.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. No commission, no affiliate links, no student-loan or bank offers. The calculation runs in your browser: nothing you type is sent.</p>
+    <h2>Write to us</h2><p>A value has changed, a result differs from your decision, a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>
