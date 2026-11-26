@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
     if (!a.eligible) return {
       verdict: true,
       head: [T(l, 'Allocation du secondaire', 'Secondary-school allowance'), T(l, 'Revenus trop élevés', 'Income too high')],
-      rows: [[T(l, 'Plafond pour votre ménage', 'Your household’s ceiling'), eur(a.plafond, l, 2)], [T(l, 'Dépassement', 'Over by'), eur(a.depasse, l, 2)]],
+      rows: [[T(l, 'Plafond pour votre ménage', 'Your household’s ceiling'), eur(a.plafond, l, 2)], [T(l, 'Dépassement', 'Over by'), eur(a.depasse ?? 0, l, 2)]],
     };
     return {
       verdict: true,

@@ -24,7 +24,7 @@ export default (l: L): MiniSpec => ({
     if (!a.eligible) return {
       verdict: true,
       head: [T(l, 'Allocation d’études', 'Study allowance'), T(l, 'Revenus trop élevés', 'Income too high')],
-      rows: [[T(l, 'Plafond pour vous', 'Your ceiling'), eur(a.plafond, l, 2)], [T(l, 'Dépassement', 'Over by'), eur(a.depasse, l, 2)], [T(l, 'Minerval 2026-2027', '2026-2027 tuition fee'), eur(mv.montant, l)]],
+      rows: [[T(l, 'Plafond pour vous', 'Your ceiling'), eur(a.plafond, l, 2)], [T(l, 'Dépassement', 'Over by'), eur(a.depasse ?? 0, l, 2)], [T(l, 'Minerval 2026-2027', '2026-2027 tuition fee'), eur(mv.montant, l)]],
     };
     return {
       verdict: true,
