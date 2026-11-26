@@ -25,8 +25,10 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Sous le plafond de', 'Below the ceiling of'), eur(a.plafond, l, 2)],
         [T(l, 'Montant maximum', 'Maximum'), eur(a.maximum, l, 2)],
         [T(l, 'Date limite de la demande', 'Application deadline'), date(P.be.demandeFin, l)],
+        [T(l, 'Demande tardive, sous conditions', 'Late application, under conditions'), date(P.be.demandeTardive, l)],
       ],
       alert: T(l, `Estimation : montants de l’arrêté de 2022 indexés (× ${num(P.be.coef, l, 2)}). La décision de la Direction des allocations d’études fait foi.`, `Estimate: 2022 order amounts indexed (× ${num(P.be.coef, l, 2)}). The study-allowance office’s decision is final.`),
+      note: T(l, 'Revenus très bas, sous le minimum imposable : une allocation spéciale, plus élevée, remplace ce calcul. L’outil ne la calcule pas.', 'Very low income, below the minimum taxable amount: a special, higher allowance replaces this calculation. The tool does not work it out.'),
       sources: T(l, 'AGCF du 10 février 2022, art. 4 à 6 ; plafonds 2026-2027 du secondaire.', 'French Community order of 10 February 2022, arts 4 to 6; 2026-2027 secondary ceilings.'),
     };
   },

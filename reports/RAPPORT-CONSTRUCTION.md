@@ -70,3 +70,55 @@
    - où : `src/content/content.test.ts` (contrôle « aucun nombre ≥ 100 en dur ») ;
    - cause : les codes de l'avertissement-extrait de rôle (1030, 1032…) sont lus comme des montants ;
    - correction ici : les codes sont passés dans les paramètres (`be.codesPac`).
+
+## Relecture du 2026-11-26 (avant les tests)
+
+Chaque source a été rouverte le 2026-11-26 (WebFetch ; PDF lus en texte avec pypdf, extraits gardés dans `reports/sources-relecture/`). Plan de test : `reports/PLAN-TEST.md`.
+
+### Confirmé sur le texte officiel
+- **Plafonds CROUS, 144 valeurs (18 × 8)** : identiques à l'annexe de l'arrêté du 26.3.2026 (NOR ESRS2603209A, JORF n° 85 du 10.4.2026, texte n° 46), relue en entier sur https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053788150 (WebFetch passe, curl reste à 403). Aucune seconde source ne reproduit le tableau : service-public.gouv.fr (F12214, « Vérifié le 10 avril 2026 ») renvoie à l'arrêté ; la page etudiant.gouv.fr essayée répond 404.
+- **Taux** : 8 montants sur 10 mois, 8 sur 12 mois, outre-mer 300 € et 360 €, versement anticipé avant le 25 août, mérite 900 €, mobilité 400 € par mois : arrêté du 26.3.2026 (NOR ESRS2603204A), https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053788130. Les 8 montants sur 10 mois et les 300 € sont aussi sur service-public.gouv.fr F12214.
+- **Circulaire du 13.2.2026** (NOR ESRS2604201C, BO n° 9 du 26.2.2026, PDF lu en texte) : points d'éloignement (30, 250, 3 500, 13 000 km), 2 et 4 points par enfant, 4 points handicap ou aidant, 7 droits dont 5 en licence, 60 / 120 / 180 crédits, 1er mars au 31 mai, 31 octobre, 31 décembre, 12 mensualités (3 ou 4 points d'éloignement, réfugiés, sans condition de ressources), réexamen à 15 % avant le 1er mars, 3 aides au mérite, 10 mois de mobilité, exclusions, droits supplémentaires.
+- **FWB** : 6 plafonds du supérieur + 7 044,17 €, 6 plafonds du secondaire + 6 907,27 €, 1 260,81 €, revenus 2024 / avertissement 2025, codes 1030, 1032, 1034/1036, 1043, acompte 50 €, 30 jours (pages « enseignement supérieur » et « enseignement secondaire ») ; 90 € à 6 000 €, 150 % (page « montant ») ; 1er juillet au 31 octobre 2026, tardive jusqu'au 31 janvier 2027 (accueil) ; minerval 0 / 374 / 835 / 1 194 € (page minerval).
+- **AGCF du 10.2.2022** (PDF lu en entier) : maxima art. 5, planchers art. 6 §2, coefficient K, 120 € + 50 € au-delà de 20 km (art. 8), 940,90 € (art. 7), indexation art. 14, arrondi art. 15.
+- **Décret-programme du 5.6.2026** (PDF) : art. 116 (1 194, 835, 374 €, indexation dès 2027-2028, hausse plafonnée à 3 %, arrondi à l'euro inférieur), art. 119 (boursiers), art. 120 (4 175 €), art. 123 (8 000 et 17 000 € pour 2026-2027).
+- **Québec, brochure 2026-2027** (PDF lu en texte) : 663 et 1 416 $, matériel 236 / 236 / 268 / 511 $, droits limités à 6 000 $ par période, prêts 259 / 284 / 393 / 518 $, revenu protégé 1 800 $, exemptions 30 %, 5 %, 35 %, 70 %, taux 50 % et 40 %, réduction 380 $, 3 804 $ par enfant, deux tables parents, 18 415 et 23 033 $, limites d'endettement, exemple de Gabriel (11 850, 437, 3 144, 8 269 $).
+- **Québec.ca** : taux préférentiel + 0,50 % et avis 6 mois après les études (page mise à jour le 17.11.2026) ; remise de 15 %, 3 ans (14.5.2026) ; différé 6 mois, 60 mois, moins de 10 ans (21.5.2025).
+- **Suisse** : Genève LBPE art. 22 et 13 (12 000, 16 000, 4 000, 500 F, 6 mois) ; Valais OBPE 416.100, version du 1.7.2023, art. 7, 8, 32 ; Fribourg RBPE 44.11, version du 17.8.2026, art. 9 et 10 (lus par l'API des recueils, la page publique étant vide sans JavaScript) ; Vaud : 31 août et 30 septembre.
+
+### Corrigé
+- **Mensualité du prêt québécois** : l'outil affichait 136,72 $ et le tableau de la même page 133,39 $ pour le même exemple (intérêts des 6 mois payés dans l'un, capitalisés dans l'autre). Le tableau suit maintenant l'outil.
+- **Dates dépassées** : le site disait « demande avant le 31 octobre 2026 » sans rien d'autre. Ajouté dans les outils et les textes : demande tardive FWB jusqu'au 31 janvier 2027 sous conditions ; en France, dernière date le 31 décembre 2026.
+- **Allocation spéciale des très bas revenus (AGCF art. 6 §3)** : sous le minimum imposable, l'arrêté remplace le calcul par une allocation spéciale plus élevée. L'outil ne la calcule pas et ne le disait que dans une FAQ : note ajoutée sous le résultat (supérieur et secondaire). La phrase « sous un plancher, on touche ce maximum » est retirée.
+- **Québec** : la note sous le résultat dit aussi que la réduction pour emploi d'été n'est pas comptée ; l'exemption de 35 % n'est plus donnée à un étudiant autonome qui vit chez ses parents.
+- Numéro de loi « 44.11 » changé en « 44,11 » par `typo-nbsp` : libellé réécrit (RBPE).
+- « à plus de 3 500 km » devient « à 3 500 km ou plus » ; « enfant à charge … ou reçoit une pension déduite » remplacé par le texte de la circulaire (rattaché fiscalement).
+- Année du libellé d'âge lue dans les paramètres ; phrase sur les droits supplémentaires réécrite ; exemple de Léa (« resterait à l'échelon 1 » au lieu de « passerait à l'échelon 1 »).
+
+### Retiré (absent des sources lues)
+- « Le CROUS verse chaque mensualité au début du mois » et « avec un rappel » (deux endroits, français et anglais).
+- « en ligne ou sur formulaire papier » (demande du secondaire FWB).
+
+### Lecture du HTML : défauts corrigés
+- Sigles du premier écran : « FWB » et « AFE » remplacés par des mots (bouton « Belgique francophone », liens directs, signature sous l'outil, menu Québec).
+- Accueil : le champ « enfants à charge » s'affichait avant le choix du pays.
+- Libellés : « Ordre d'enseignement », « année d'attribution », « Coefficient K (plancher ÷ revenus) », « reconnu par la CDAPH » réécrits en mots simples.
+- Accueil : tableau des trois cantons, étapes du calcul québécois, quatre intertitres (aussi pour `check-regles` : l'accueil avait 67 % de blocs en commun avec nordicestatecalc.com, construit le même jour ; 54 % après).
+- Les 13 pages anglaises portent « Results are estimates only. » en fin de pied de page : la phrase se lit bien.
+
+### Reste à relire par un humain
+- **Âge de 28 ans** : la circulaire dit « au 1er janvier de l'année d'inscription », service-public.gouv.fr dit « au 1er septembre de l'année des études ». Le site suit la circulaire.
+- **Coefficient FWB 1,34** : toujours déduit (quatre rapports recalculés : 1,3400). Les montants restent affichés comme estimation avec la raison. L'allocation spéciale indexée dépasserait 6 000 € avec ce coefficient : indice que tous les montants ne suivent pas le même coefficient.
+- **Minimum imposable FWB** : valeur non lue, donc allocation spéciale non calculée (dite à l'écran).
+- **Québec** : taux préférentiel 4,5 % et droits de scolarité 3 000 $ restent des hypothèses, dites à l'écran ; enfants à charge de l'étudiant et autres revenus non comptés, dit sous le résultat.
+- **Vaud, Berne, Neuchâtel, Jura** : barèmes non lus, aucun montant affiché.
+- « Le dossier se dépose avant le bac et avant l'admission » : déduit des dates (31 mai), pas écrit tel quel dans les sources lues.
+- Liens Legifrance : 403 pour `check-sources`, à ouvrir à la main.
+
+### Contrôles après relecture
+- `npm run build` : 42 pages. `npx vitest run` : 126 sur 126. `npm run check:statique` : sortie 0, toutes les sous-vérifications à 0 (sources : 24, dont 2 bloquées aux robots).
+
+### Défauts de factory nouveaux
+6. `scripts/typo-nbsp.mjs:147` (DOT_DECIMAL) : un numéro de recueil de lois (« 44.11 ») est pris pour une décimale et passe à la virgule dans les pages françaises.
+7. `scripts/check-regles.py:110` : la règle « trame » compare aux voisins construits le même jour ; un site à 0 à la construction passe à « à revoir » dès qu'un voisin est construit, sans rien changer.
+8. Pied de page : « Barèmes 2026 » alors que le site porte sur 2026-2027 (libellé de la trame, `P.year`).

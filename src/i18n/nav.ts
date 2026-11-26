@@ -11,7 +11,7 @@ const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), la
 const SITUATIONS: Array<{ fr: [string, string]; en: [string, string]; ids: string[] }> = [
   { fr: ['France', 'Bourse du CROUS : échelon, montant, droits'], en: ['France', 'CROUS grant: level, amount, entitlement'], ids: ['simulateur-bourse-crous', 'bourse-crous', 'echelon-bourse', 'bourse-criteres-sociaux', 'bourse-etudiant'] },
   { fr: ['Belgique', 'Allocation d’études et minerval (FWB)'], en: ['Belgium', 'Study allowance and tuition fee (FWB)'], ids: ['allocation-etudes', 'minerval', 'bourse-etudes-secondaire'] },
-  { fr: ['Québec', 'Prêts et bourses de l’AFE'], en: ['Quebec', 'AFE loans and bursaries'], ids: ['pret-et-bourse', 'pret-etudiant-quebec'] },
+  { fr: ['Québec', 'Prêts et bourses du gouvernement'], en: ['Quebec', 'Government loans and bursaries'], ids: ['pret-et-bourse', 'pret-etudiant-quebec'] },
 ];
 export const navCategories = (lang: Locale): Array<NavCategory & { sub: string }> => SITUATIONS.map((s) => ({ label: s[lang][0], sub: s[lang][1], links: s.ids.filter((id) => pageById(id)).map((id) => link(id, lang)) })).filter((c) => c.links.length);
 // Toutes les pages du contenu sont dans le menu (une page oubliée ferait échouer le test du site).

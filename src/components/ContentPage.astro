@@ -41,7 +41,7 @@ const miniCta = cible === 'home' ? (lang === 'fr' ? 'Comparer avec la Belgique, 
 // Trame 2026-11-26 (§9.3, check-simulateurs) : un outil déjà posé ailleurs devient, dans le texte, un lien vers sa page.
 const pageOutil = (kind: string) => PAGES.find((p) => p.tool && p.mini === kind)?.id ?? 'home';
 const fr = lang === 'fr';
-const signature = fr ? ', éditeur indépendant : ni le CROUS, ni la FWB, ni l’AFE, sans commission.' : ', independent publisher: not the CROUS, the FWB or the AFE, no commission.';
+const signature = fr ? ', éditeur indépendant, sans commission : nous ne sommes ni le CROUS, ni l’administration belge, ni celle du Québec.' : ', independent publisher, no commission: we are not the CROUS, nor the Belgian or Quebec authorities.';
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <article>

@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'km', label: T(l, 'Distance entre le domicile familial et l’établissement', 'Distance from the family home to your place of study'), def: EX.distance, unit: 'km', max: 20000 },
     { id: 'autres', label: T(l, 'Autres enfants à charge de vos parents (vous non compris)', 'Other children your parents support (not counting you)'), def: EX.autresEnfants, max: 15 },
     { id: 'sup', label: T(l, 'Dont étudiants dans le supérieur', 'Of whom in higher education'), def: 0, max: 15, avance: true },
-    { id: 'handicap', label: T(l, 'Handicap reconnu par la CDAPH, ou aidant d’un parent handicapé', 'Disability recognised by the CDAPH, or carer of a disabled parent'), def: 1, options: ouiNon(l), choisir: T(l, 'Handicap ou aidant ?', 'Disability or carer?'), avance: true },
+    { id: 'handicap', label: T(l, 'Handicap reconnu officiellement (décision de la CDAPH), ou aidant d’un parent handicapé', 'Officially recognised disability (CDAPH decision), or carer of a disabled parent'), def: 1, options: ouiNon(l), choisir: T(l, 'Handicap ou aidant ?', 'Disability or carer?'), avance: true },
     { id: 'om', label: T(l, 'Études en outre-mer', 'Studying in an overseas territory'), def: 1, options: ouiNon(l), choisir: T(l, 'En outre-mer ?', 'Overseas?'), avance: true },
   ],
   run: (v) => {

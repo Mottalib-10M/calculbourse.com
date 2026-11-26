@@ -5,7 +5,7 @@ import type { Helpers } from '../lib/guide-types';
 const ex = (H: Helpers) => {
   const Q = H.P.qc, v = H.P.exemple.valeurs;
   const dette = Q.pretMois.univ * v.mois * 4;
-  const base = { dette, tauxPrefere: v.tauxPrefere / 1e2, annees: v.annees, interetsPayes: true }; // taux saisi en %
+  const base = { dette, tauxPrefere: v.tauxPrefere / 1e2, annees: v.annees, interetsPayes: false }; // taux saisi en %
   const sans = H.M.remboursementQc({ ...base, remise: false });
   const avec = H.M.remboursementQc({ ...base, remise: true });
   const court = H.M.remboursementQc({ ...base, remise: true, annees: v.annees / 2 });

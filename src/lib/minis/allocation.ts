@@ -33,9 +33,11 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Sous le plafond de', 'Below the ceiling of'), eur(a.plafond, l, 2)],
         [T(l, 'Minerval', 'Tuition fee'), eur(mv.montant, l)],
         [T(l, 'Date limite de la demande', 'Application deadline'), date(P.be.demandeFin, l)],
+        [T(l, 'Demande tardive, sous conditions', 'Late application, under conditions'), date(P.be.demandeTardive, l)],
       ],
-      details: [[T(l, 'Montant maximum pour votre logement', 'Maximum for your housing'), eur(a.maximum, l, 2)], [T(l, 'Coefficient K (plancher ÷ revenus)', 'K factor (floor ÷ income)'), num(a.k, l, 2)], [T(l, 'Complément de distance', 'Distance supplement'), eur(a.complement, l)]],
+      details: [[T(l, 'Montant maximum pour votre logement', 'Maximum for your housing'), eur(a.maximum, l, 2)], [T(l, 'Part du maximum versée (coefficient K)', 'Share of the maximum paid (K factor)'), num(a.k, l, 2)], [T(l, 'Complément de distance', 'Distance supplement'), eur(a.complement, l)]],
       alert: T(l, `Estimation : montants de l’arrêté de 2022 indexés (× ${num(P.be.coef, l, 2)}, rapport observé sur les plafonds 2026-2027). La décision de la Direction des allocations d’études fait foi.`, `Estimate: 2022 order amounts indexed (× ${num(P.be.coef, l, 2)}, the ratio seen in the 2026-2027 ceilings). The study-allowance office’s decision is final.`),
+      note: T(l, 'Revenus très bas, sous le minimum imposable : une allocation spéciale, plus élevée, remplace ce calcul. L’outil ne la calcule pas.', 'Very low income, below the minimum taxable amount: a special, higher allowance replaces this calculation. The tool does not work it out.'),
       sources: T(l, 'AGCF du 10 février 2022, art. 4 à 9, 14 et 15 ; plafonds 2026-2027 de la FWB.', 'French Community order of 10 February 2022, arts 4 to 9, 14 and 15; FWB 2026-2027 ceilings.'),
     };
   },

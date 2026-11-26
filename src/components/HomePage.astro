@@ -31,12 +31,12 @@ const cats = navCategories(lang);
   <header class="mb-4">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
-    <p class="mt-2 text-sm text-white/90" data-chrome>{fr ? 'Calcul direct :' : 'Straight to:'} {[['simulateur-bourse-crous', fr ? 'échelon CROUS' : 'CROUS level'], ['allocation-etudes', fr ? 'allocation d’études FWB' : 'FWB study allowance'], ['minerval', fr ? 'minerval' : 'tuition fee'], ['pret-et-bourse', fr ? 'prêts et bourses AFE' : 'AFE loans and bursaries']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-white underline">{t}</a></>)}</p>
+    <p class="mt-2 text-sm text-white/90" data-chrome>{fr ? 'Calcul direct :' : 'Straight to:'} {[['simulateur-bourse-crous', fr ? 'bourse du CROUS (France)' : 'CROUS grant (France)'], ['allocation-etudes', fr ? 'allocation d’études (Belgique)' : 'study allowance (Belgium)'], ['minerval', fr ? 'minerval' : 'Belgian tuition fee'], ['pret-et-bourse', fr ? 'prêts et bourses (Québec)' : 'loans and bursaries (Quebec)']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-white underline">{t}</a></>)}</p>
   </header>
   <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind="accueil" lang={lang} idPrefix="outil" /></div>
   </div>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-8" />
-  <p class="mt-3 text-sm text-navy-700">{fr ? 'Site publié par' : 'Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{fr ? ', éditeur indépendant : ni le CROUS, ni la FWB, ni l’AFE, sans commission.' : ', independent publisher: not the CROUS, the FWB or the AFE, no commission.'} · <a href={route('method', lang)} class="underline">{fr ? 'Méthode et sources' : 'Method and sources'}</a></p>
+  <p class="mt-3 text-sm text-navy-700">{fr ? 'Site publié par' : 'Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{fr ? ', éditeur indépendant, sans commission : nous ne sommes ni le CROUS, ni l’administration belge, ni celle du Québec.' : ', independent publisher, no commission: we are not the CROUS, nor the Belgian or Quebec authorities.'} · <a href={route('method', lang)} class="underline">{fr ? 'Méthode et sources' : 'Method and sources'}</a></p>
   <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={fr ? 'Par pays' : 'By country'} data-chrome>
     {cats.map((c) => (
       <div class="rounded-lg border-t-4 border-accent-600 bg-navy-50 p-4">
