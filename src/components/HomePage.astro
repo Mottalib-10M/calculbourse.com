@@ -31,7 +31,7 @@ const cats = navCategories(lang);
   <header class="mb-4">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
-    <p class="mt-2 text-sm text-white/90" data-chrome>{fr ? 'Calcul direct :' : 'Straight to:'} {[['simulateur-bourse-crous', fr ? 'bourse du CROUS (France)' : 'CROUS grant (France)'], ['allocation-etudes', fr ? 'allocation d’études (Belgique)' : 'study allowance (Belgium)'], ['minerval', fr ? 'minerval' : 'Belgian tuition fee'], ['pret-et-bourse', fr ? 'prêts et bourses (Québec)' : 'loans and bursaries (Quebec)']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-white underline">{t}</a></>)}</p>
+    <p class="mt-2 text-sm text-navy-700" data-chrome>{fr ? 'Calcul direct :' : 'Straight to:'} {[['simulateur-bourse-crous', fr ? 'bourse du CROUS (France)' : 'CROUS grant (France)'], ['allocation-etudes', fr ? 'allocation d’études (Belgique)' : 'study allowance (Belgium)'], ['minerval', fr ? 'minerval' : 'Belgian tuition fee'], ['pret-et-bourse', fr ? 'prêts et bourses (Québec)' : 'loans and bursaries (Quebec)']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-accent-700 underline">{t}</a></>)}</p>
   </header>
   <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind="accueil" lang={lang} idPrefix="outil" /></div>
   </div>
