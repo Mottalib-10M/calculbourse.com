@@ -1,0 +1,14 @@
+1/3 check:statique : déjà vert sur ce code (e87a2dc), sauté (--sans-statique)
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calculbourse.com/reports/logs/calculbourse.com-navigateur-2026-11-27T16-46-46.log
+port libre : 51806
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calculbourse.com/reports/logs/calculbourse.com-captures-2026-11-27T16-46-46.log
+découpe : pages coupées au plafond : 01-fr-simulateur-bourse-crous-38500-180-2-replis, 03-fr-replis, 05-fr-Pays-des-tudes-58000-3-replis, 07-fr-minerval-58000-3-replis, 09-fr-pret-et-bourse-3800-6000-98000-0-replis, 11-fr-replis
+découpe : 77 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 21 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/calculbourse.com/reports/test-naif-2026-11-27-tour02/captures · fr-FR Europe/Paris · erreurs JS : 0
