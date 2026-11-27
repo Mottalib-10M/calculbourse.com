@@ -122,3 +122,9 @@ Chaque source a été rouverte le 2026-11-26 (WebFetch ; PDF lus en texte avec p
 6. `scripts/typo-nbsp.mjs:147` (DOT_DECIMAL) : un numéro de recueil de lois (« 44.11 ») est pris pour une décimale et passe à la virgule dans les pages françaises.
 7. `scripts/check-regles.py:110` : la règle « trame » compare aux voisins construits le même jour ; un site à 0 à la construction passe à « à revoir » dès qu'un voisin est construit, sans rien changer.
 8. Pied de page : « Barèmes 2026 » alors que le site porte sur 2026-2027 (libellé de la trame, `P.year`).
+
+## Reprise du test (2026-11-27) : état exact
+- Code testé : commit 2657f9b (`src/` inchangé depuis). Passage `check-puis-captures.sh` du 26/11 à 23:57 (après le correctif a9fa674 de `captures.mjs`) : sortie 0, 120 images, 0 erreur JS, découpe faite. Le passage précédent (`passage-tour01.log`, contraste de la ligne « Calcul direct ») avait échoué ; corrigé au commit 2657f9b.
+- Captures relues (écrans « -1 » des cas 10 à 13, suite du cas 10, menu) : haut de page, valeurs tapées visibles, résultats conformes au PLAN-TEST (0 bis / 1 454 € ; Au-dessus du plafond ; 374 € ; bourse 6 866 $).
+- `version.txt` = 2657f9b écrit dans `test-naif-2026-11-26-tour01/`.
+- **Bloqué** : les 3 testeurs n'ont pas pu être lancés (limite de 20 sous-agents simultanés atteinte, consigne : ne pas réessayer). Reste à faire : 3 testeurs neufs (opus, consignes prêtes : cas 10 = parent 45 ans, 11+12 = étudiant 24 ans, 13 = senior 61 ans), `synthese.md`, `check-test-naif.py`.
