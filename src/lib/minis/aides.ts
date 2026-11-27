@@ -7,10 +7,11 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Trouver mon échelon', 'Find my level'),
   exemple: (v) => T(l, `Exemple pour Léa : échelon ${P.fr.echelons[v.e]}, sans mention très bien, ${num(v.mob, l)} mois à l’étranger`, `Example for Léa: level ${P.fr.echelons[v.e]}, no top honours, ${num(v.mob, l)} months abroad`),
   inputs: [
-    { id: 'e', label: T(l, 'Votre échelon de bourse', 'Your grant level'), def: 1, options: P.fr.echelons.map((n, i) => ({ value: String(i), label: T(l, `Échelon ${n}`, `Level ${n}`) })) },
+    { id: 'e', label: T(l, 'Échelon de bourse', 'Grant level'), def: 1, options: P.fr.echelons.map((n, i) => ({ value: String(i), label: T(l, `Échelon ${n}`, `Level ${n}`) })) },
     { id: 'merite', label: T(l, 'Mention très bien au bac français', 'Top honours (très bien) in the French baccalauréat'), def: 1, options: ouiNon(l), choisir: T(l, 'Mention très bien ?', 'Top honours?') },
     { id: 'mob', label: T(l, 'Mois d’études ou de stage à l’étranger cette année', 'Months of study or internship abroad this year'), def: 0, unit: T(l, 'mois', 'months'), max: 10 },
   ],
+  ensuite: { texte: T(l, 'l’aide au mérite ne se demande pas : elle est attribuée d’office aux boursiers concernés qui ont déposé le dossier social étudiant. L’aide à la mobilité s’obtient auprès de l’établissement, sur son contingent.', 'merit aid is not applied for: it is awarded automatically to eligible grant holders who filed the student social file. Mobility aid comes from the institution, from its quota.'), lien: ['messervices.etudiant.gouv.fr', P.sources.frDse.url] },
   run: (v) => {
     const a = aidesFr(Math.max(0, Math.min(7, v.e)), v.merite === 2, v.mob);
     return {

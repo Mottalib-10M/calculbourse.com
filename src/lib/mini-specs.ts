@@ -10,9 +10,13 @@ const mods = import.meta.glob<{ default: Factory }>(['./minis/*.ts', '!./minis/_
 export const MINIS: Record<string, Factory> = Object.fromEntries(
   Object.entries(mods).map(([f, m]) => [f.split('/').pop()!.replace(/\.ts$/, ''), m.default]),
 );
+/** Toujours le même objet par sujet et langue (trame 2026-11-27, défauts 34, 37 : rendus en boucle). */
+const DEJA = new Map<string, MiniSpec>();
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = MINIS[kind];
   if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
-  return f(lang === 'en' ? 'en' : 'fr');
+  const l: Lang = lang === 'en' ? 'en' : 'fr';
+  if (!DEJA.has(kind + l)) DEJA.set(kind + l, f(l));
+  return DEJA.get(kind + l)!;
 }
 export const KINDS = () => Object.keys(MINIS);

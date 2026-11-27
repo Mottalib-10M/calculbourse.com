@@ -1,5 +1,5 @@
 import { plafondsDe, P } from '../engine';
-import { T, eur, num, EX, type L } from './_kit';
+import { T, eur, num, EX, ensuiteFr, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Barème inverse : pour un nombre de points, le revenu brut global maximal de chaque échelon. */
 const ptsLea = 3; // 1 point d'éloignement (120 km) + 2 points pour un autre enfant à charge
@@ -8,8 +8,9 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Calculer mes points et mon échelon', 'Work out my points and level'),
   exemple: (v) => T(l, `Exemple pour Léa : ${num(v.pts, l)} points de charge`, `Example for Léa: ${num(v.pts, l)} dependency points`),
   inputs: [
-    { id: 'pts', label: T(l, 'Vos points de charge (0 à 17)', 'Your dependency points (0 to 17)'), help: T(l, `Éloignement (1 à 4), 2 par autre enfant à charge, 4 s’il est étudiant, 4 pour un handicap. Léa, à ${num(EX.distance, l)} km avec un frère lycéen : 3.`, `Distance (1 to 4), 2 per other dependent child, 4 if a student, 4 for a disability. Léa, ${num(EX.distance, l)} km away with a brother at school: 3.`), def: ptsLea, max: P.fr.ptsMax },
+    { id: 'pts', label: T(l, 'Points de charge (0 à 17)', 'Dependency points (0 to 17)'), help: T(l, `Éloignement (1 à 4), 2 par autre enfant à charge, 4 s’il est étudiant, 4 pour un handicap. Léa, à ${num(EX.distance, l)} km avec un frère lycéen : 3.`, `Distance (1 to 4), 2 per other dependent child, 4 if a student, 4 for a disability. Léa, ${num(EX.distance, l)} km away with a brother at school: 3.`), def: ptsLea, max: P.fr.ptsMax },
   ],
+  ensuite: ensuiteFr(l),
   run: (v) => {
     const ligne = plafondsDe(v.pts);
     return {

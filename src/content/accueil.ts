@@ -25,7 +25,7 @@ const fr: PageText = {
   title: 'Bourse d’études 2026-2027 : France, Belgique, Québec, Suisse',
   description: 'Bourse d’études 2026-2027 : bourse du CROUS, allocation d’études et minerval en Belgique, prêts et bourses au Québec, bourses cantonales suisses, en ligne.',
   h1: 'Bourse d’études 2026-2027 : à quoi avez-vous droit ?',
-  intro: 'Choisissez votre pays, tapez le revenu de vos parents : l’outil dit si vous êtes sous le plafond, combien la bourse peut rapporter et la date limite pour la demander.',
+  intro: 'Parent ou étudiant, choisissez le pays des études et tapez le revenu des parents : l’outil dit si une bourse d’études est possible, combien elle peut rapporter et quoi faire ensuite.',
   resume: (H) => {
     const { P, fr: f, be, qc } = ex(H);
     return `Une bourse d’études se demande là où vous étudiez, et chaque pays francophone a sa règle. En France, la bourse sur critères sociaux du CROUS compare le revenu brut global ${P.fr.revenusAnnee} de vos parents à un barème qui dépend de vos points de charge, puis paie de ${H.eur(P.fr.taux[0])} à ${H.eur(P.fr.taux[7])} par an selon l’échelon. En Fédération Wallonie-Bruxelles, l’allocation d’études va de ${H.eur(P.be.montantMin)} à ${H.eur(P.be.montantMax)} sous un plafond qui dépend des personnes à charge, et elle fixe aussi le minerval, de zéro à ${H.eur(P.be.minerval.plein)}. Au Québec, l’Aide financière aux études calcule vos besoins, dépenses admises moins contributions, et les couvre d’abord par un prêt, puis par une bourse. En Suisse, chaque canton a sa loi, avec des maximums de l’ordre de ${H.chf(P.ch.GE.max3)} par an au tertiaire. Pour Léa, notre exemple, cela donne ${H.eur(f.annuel)} en France, environ ${H.eur(be.montant)} en Belgique et ${H.cad(qc.bourse)} de bourse au Québec.`;
@@ -116,7 +116,7 @@ const en: PageText = {
   title: 'Student grants 2026-27: France, Belgium, Quebec, Switzerland',
   description: 'Student grants for 2026-2027: France’s CROUS grant, Belgian study allowance and tuition fee, Quebec loans and bursaries, Swiss cantonal grants, all online.',
   h1: 'Student grants 2026-2027: what are you entitled to?',
-  intro: 'Choose your country and enter your parents’ income: the tool tells you whether you are below the ceiling, what the grant can pay and the deadline to apply.',
+  intro: 'Parent or student, choose the country of study and enter the parents’ income: the tool says whether student grants apply, what they can pay and what to do next.',
   resume: (H) => {
     const { P, fr: f, be, qc } = ex(H);
     return `A student grant is claimed where you study, and every French-speaking country has its own rule. In France, the CROUS need-based grant compares your parents’ ${P.fr.revenusAnnee} gross household income with a scale that depends on your dependency points, then pays ${H.eur(P.fr.taux[0])} to ${H.eur(P.fr.taux[7])} a year by level. In Belgium’s Wallonia-Brussels Federation, the study allowance ranges from ${H.eur(P.be.montantMin)} to ${H.eur(P.be.montantMax)} below a ceiling set by the number of dependants, and it also sets the tuition fee (minerval), from nothing to ${H.eur(P.be.minerval.plein)}. In Quebec, Student Financial Assistance works out your need, allowable expenses minus contributions, and covers it first with a loan, then with a bursary. In Switzerland each canton has its own law, with maximums of around ${H.chf(P.ch.GE.max3)} a year for tertiary studies. For Léa, our example, that gives ${H.eur(f.annuel)} in France, about ${H.eur(be.montant)} in Belgium and a ${H.cad(qc.bourse)} bursary in Quebec.`;

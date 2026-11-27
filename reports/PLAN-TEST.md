@@ -1,5 +1,29 @@
 # Plan de test : calculbourse.com (site n° 25)
 
+## Tour 02 (portage D, 2026-11-27) — ce qui suit prime sur la suite du plan
+
+- Choix en boutons : `[data-boutons] [data-choix=<valeur>]`, visés par la légende du groupe : pays = `fieldset:has(legend:has-text("Pays des études")) [data-choix="2"]` (1 France, 2 Belgique francophone, 3 Québec, 4 Suisse romande).
+- Un départ par persona, dans sa langue et son fuseau (`--neuf=fr-FR`, `fr-BE`, `fr-CA`) ; le parcours ne passe pas par « / » ; captures.mjs ajoute l'accueil et une page voisine à chaque cas.
+- Commande :
+
+```
+bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh --sans-statique \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/calculbourse.com auto \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/calculbourse.com/reports/test-naif-2026-11-27-tour02/captures \
+  --langue=fr-FR --site=calculbourse.com \
+  --neuf=fr-FR '/fr/simulateur-bourse-crous/|taper=#outil-echelon-rbg=38500|taper=#outil-echelon-km=180|taper=#outil-echelon-autres=2' \
+  --neuf=fr-BE '/fr/|cliquer=fieldset:has(legend:has-text("Pays des études")) [data-choix="2"]|taper=#outil-accueil-rev=58000|taper=#outil-accueil-enfants=3' '/fr/minerval/|taper=#outil-minerval-rev=58000|taper=#outil-minerval-pac=3' \
+  --neuf=fr-CA '/fr/pret-et-bourse/|taper=#outil-pretbourse-droits=3800|taper=#outil-pretbourse-emploi=6000|taper=#outil-pretbourse-parents=98000|taper=#outil-pretbourse-autres=0'
+```
+
+- Attendu (moteur inchangé, écran porté au correctif D) :
+  1. CROUS : gros chiffre « Bourse sur l’année » **1 454 €** ; par mois 145,40 € ; échelon 0 bis ; étape suivante : délai du 31 mai passé, dossier social étudiant reçu jusqu’au 31 décembre 2026 sur messervices.etudiant.gouv.fr, bourse à partir du mois qui suit le dossier complet.
+  2. Accueil, Belgique : **« Pas d’allocation, mais un minerval réduit à 374 € »** ; plafond du ménage 52 564,10 € ; étape suivante : minerval réduit pas automatique (demande d’allocation d’études), délai du 31 octobre passé, demande tardive jusqu’au 31 janvier 2027 aux seules conditions de la page « hors délai », 0800 11 869. Minerval : **« Minerval réduit : 374 €, sur demande »**, même étape.
+  3. Québec : gros chiffre « Bourse (non remboursable) » **6 866 $** ; prêt 3 144 $ ; aide totale 10 010 $ ; détails : dépenses − contributions = besoin ; étape suivante : demande en ligne, 30 jours après le dernier mois d’études.
+- Exemple de la page : la phrase « Exemple : … Léa … » du paragraphe sous l’outil disparaît à la première saisie.
+
+## Plan du tour 01 (historique)
+
 Relu le 2026-11-26. Rien de ce plan n'a été lancé (Playwright et captures interdits pendant la relecture) : les sélecteurs sont lus dans le HTML construit, pas essayés.
 
 ## Réglages

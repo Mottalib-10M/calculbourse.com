@@ -167,6 +167,38 @@
     "fr": "Canton de Vaud — Aides financières aux études : informations principales",
     "en": "Canton of Vaud — Study financial aid: key information"
    }
+  },
+  "beHorsDelai": {
+   "url": "https://allocations-etudes.cfwb.be/hors-delai",
+   "label": {
+    "fr": "Direction des allocations d'études (FWB) — Demande tardive (hors délai)",
+    "en": "Wallonia-Brussels Federation study-allowance office — Late application"
+   },
+   "retrieved": "2026-11-27"
+  },
+  "beIntroduire": {
+   "url": "https://allocations-etudes.cfwb.be/introduire-ma-demande",
+   "label": {
+    "fr": "Direction des allocations d'études (FWB) — Introduire ma demande",
+    "en": "Wallonia-Brussels Federation study-allowance office — Apply"
+   },
+   "retrieved": "2026-11-27"
+  },
+  "frDse": {
+   "url": "https://messervices.etudiant.gouv.fr/",
+   "label": {
+    "fr": "messervices.etudiant.gouv.fr — dossier social étudiant (circulaire du 13 février 2026, II.2)",
+    "en": "messervices.etudiant.gouv.fr — student social file (circular of 13 February 2026, II.2)"
+   },
+   "retrieved": "2026-11-27"
+  },
+  "qcAfe": {
+   "url": "https://www.quebec.ca/education/aide-financiere-aux-etudes",
+   "label": {
+    "fr": "Québec.ca — Aide financière aux études (demande en ligne)",
+    "en": "Québec.ca — Student financial assistance (online application)"
+   },
+   "retrieved": "2026-11-27"
   }
  },
  "_modele_source": {
@@ -535,7 +567,9 @@
    "1032",
    "1034/1036",
    "1043"
-  ]
+  ],
+  "telTardif": "0800 11 869",
+  "_tardif": "Demande tardive 2026-2027 (page hors-delai lue le 2026-11-27) : jusqu'au 31 janvier 2027, seulement pour décès, hospitalisation d'au moins 15 jours consécutifs ou perte de l'emploi principal d'une personne qui pourvoit à l'entretien de l'étudiant, survenus après le 1er juillet 2026, ou inscription après le 31 octobre 2026 ; formulaire tardif au 0800 11 869."
  },
  "qc": {
   "subsistance": {
@@ -615,7 +649,8 @@
    "pret": 3144,
    "bourse": 8269
   },
-  "revenusAnnee": 2025
+  "revenusAnnee": 2025,
+  "delaiDemandeJours": 30
  },
  "ch": {
   "GE": {
