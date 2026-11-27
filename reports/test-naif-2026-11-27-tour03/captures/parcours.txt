@@ -1,0 +1,21 @@
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+01 /fr/simulateur-bourse-crous/ (gestes : taper=#outil-echelon-rbg=38500 · taper=#outil-echelon-km=180 · taper=#outil-echelon-autres=2)
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-fr-simulateur-bourse-crous-38500-180-2-replis-… »)
+03 /fr/
+03 même page, replis ouverts (« 03-fr-replis-… »)
+04 /fr/a-propos/
+-- téléphone neuf en fr-BE : mémoire vide, les gestes qui suivent sont tapés de zéro
+05 /fr/ (gestes : cliquer=fieldset:has(legend:has-text("Pays des études")) [data-choix="2"] · taper=#outil-accueil-rev=58000 · taper=#outil-accueil-enfants=3 · cliquer=fieldset:has(legend:has-text("faite pour")) [data-choix="1"])
+06 menu ☰ ouvert (rubriques dépliées)
+05 même page, replis ouverts (« 05-fr-Pays-des-tudes-58000-3-faite-pour-replis-… »)
+07 /fr/minerval/ (gestes : taper=#outil-minerval-rev=58000 · taper=#outil-minerval-pac=3 · cliquer=fieldset:has(legend:has-text("faite pour")) [data-choix="1"])
+07 même page, replis ouverts (« 07-fr-minerval-58000-3-faite-pour-replis-… »)
+08 /fr/a-propos/
+-- téléphone neuf en fr-CA : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /fr/pret-et-bourse/ (gestes : taper=#outil-pretbourse-droits=3800 · taper=#outil-pretbourse-emploi=6000 · taper=#outil-pretbourse-parents=98000 · taper=#outil-pretbourse-autres=0)
+10 menu ☰ ouvert (rubriques dépliées)
+09 même page, replis ouverts (« 09-fr-pret-et-bourse-3800-6000-98000-0-replis-… »)
+11 /fr/
+11 même page, replis ouverts (« 11-fr-replis-… »)
+12 /fr/a-propos/
