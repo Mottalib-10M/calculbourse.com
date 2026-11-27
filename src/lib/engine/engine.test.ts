@@ -63,3 +63,16 @@ describe('Québec — exemples de la brochure 2026-2027', () => {
     expect(r.remiseMontant).toBe(1500); expect(r.taux).toBeCloseTo(0.06); expect(r.mensualite).toBeCloseTo(94.37, 1);
   });
 });
+describe('tour 03 : retard France, minerval sans demande', async () => {
+  const { moisRestants } = await import('../minis/_kit');
+  const minerval = (await import('../minis/minerval')).default('fr');
+  it('mensualités restantes : complet en novembre → décembre à juin (7), en décembre → 6, été (12) → 9', () => {
+    expect(moisRestants('2026-11-27', 10)).toBe(7); expect(moisRestants('2026-12-10', 10)).toBe(6); expect(moisRestants('2026-11-27', 12)).toBe(9);
+  });
+  it('minerval : réduit seulement avec la demande, sinon plein tarif en gros', () => {
+    const v = { rev: 58000, pac: 3, etu: 0 };
+    const r = (d: number) => minerval.run({ ...v, demande: d }).reponse?.replace(/\s/g, ' ');
+    expect(r(1)).toBe('Sans demande : minerval plein, 1 194 €');
+    expect(r(2)).toBe('Minerval réduit : 374 €');
+  });
+});

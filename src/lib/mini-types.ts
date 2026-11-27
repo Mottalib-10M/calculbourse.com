@@ -34,7 +34,14 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
   liste?: boolean }
 /** 2026-11-27 — ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif. */
 export interface Ensuite { texte: string; lien?: [string, string] }
-export interface MiniOut { head: [string, string]; rows: Array<[string, string]>; note?: string;
+export interface MiniOut { head: [string, string];
+  /** 2026-11-27 (D5, testeurs d'eigenanteilrechner.de : « je lis d'abord des codes ») — l'argent payé ou reçu, dans cet
+   *  ordre : sous le gros chiffre (ce que la personne paie ou reçoit), l'autre partie de la somme (caisse, État,
+   *  employeur), mise en valeur, puis le total ; 3 lignes au plus. Le barème et le calcul (codes, tarifs de référence,
+   *  taux en %) vont dans `details`. Un avantage conditionnel se dit en argent payé (« Avec le carnet de bonus : vous
+   *  payez 428 € »), pas en pourcentage. Vérifié par tests/trame-2026-11-27d.test.ts ; outil qui ne rend pas d'argent :
+   *  `lignesLibres` dans la spec. */
+  rows: Array<[string, string]>; note?: string;
   /** Ligne d'alerte en gras juste sous le gros chiffre : ce que le chiffre laisse de côté, ou ce qui le rend
    *  inapplicable pour cette réponse (financecertcost.com, 2026-11-09 : « la préparation, la plus grosse ligne, est cachée »). */
   alert?: string;
@@ -72,4 +79,7 @@ export interface MiniSpec {
    *  propre à cette issue. Quand la même étape vaut vraiment pour toutes les réponses, dire pourquoi ici (le test
    *  tests/trame-2026-11-27.test.ts le demande). */
   memeEnsuite?: string;
+  /** 2026-11-27 (D5) — l'outil ne rend pas d'argent (date, délai, verdict) : ses `rows` ne suivent pas la règle « argent
+   *  d'abord » (voir `MiniOut.rows`). Dire pourquoi ici (« dates de paiement, aucun montant »). */
+  lignesLibres?: string;
 }

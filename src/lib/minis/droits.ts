@@ -14,6 +14,7 @@ export default (l: L): MiniSpec => ({
     { id: 'handicap', label: T(l, 'Handicap reconnu officiellement (décision de la CDAPH)', 'Officially recognised disability (CDAPH decision)'), def: 1, options: ouiNon(l), choisir: T(l, 'Handicap ?', 'Disability?'), avance: true, decisif: true },
   ],
   ensuite: ensuiteFr(l),
+  lignesLibres: 'Conditions d’âge, de droits et de crédits : l’outil ne rend aucun montant.',
   run: (v) => {
     const d = droitsFr({ age: v.age, premiere: v.droits === 0, droitsUtilises: v.droits, ects: v.ects, licence: v.licence === 2, handicap: v.handicap === 2 });
     const raison = !d.ageOk ? T(l, `Âge : ${num(d.ageMax, l)} ans au plus au 1er janvier ${P.year}`, `Age: ${num(d.ageMax, l)} at most on 1 January ${P.year}`)

@@ -1,5 +1,14 @@
 # Plan de test : calculbourse.com (site n° 25)
 
+## Tour 03 (D5, D6 et reproches du tour 02, 2026-11-27) — ce qui suit prime sur le reste du plan
+
+- Nouveau champ décisif en boutons (Belgique, accueil et minerval) : « Demande d’allocation d’études faite pour 2026-2027 » Non / Oui ; geste `cliquer=fieldset:has(legend:has-text("faite pour")) [data-choix="1"]` (Non : le cas de Théo).
+- Commande : celle du tour 02 avec `tour03` pour dossier, et le clic « Non » après les revenus belges.
+- Attendu :
+  1. CROUS : gros chiffre **1 454 €** ; échelon « 0 bis » avec « (de 0 bis, le plus bas, à 7) » ; repli « Affiner le calcul : 3 autres données » ; étape suivante : délai du 31 mai passé ; si la demande n’est pas faite, reçue jusqu’au 31 décembre ; dossier complet en novembre : décembre à juin, 7 mensualités sur 10, **1 017,80 €** au lieu de 1 454 € ; chaque mois de retard coûte 145,40 €.
+  2. Accueil, Belgique, demande Non : **« Sans demande : minerval plein, 1 194 € »** ; plafond de l’allocation d’études 52 564,10 € ; « Avec la demande : minerval 2026-2027 » 374 € ; étape : délai passé, tardive jusqu’au 31 janvier 2027 dans 4 cas, 0800 11 869. Minerval, demande Non : **« Sans demande : minerval plein, 1 194 € »**, « Avec la demande d’allocation (condition modeste) » 374 €.
+  3. Québec : **6 866 $** ; prêt 3 144 $ ; aide totale 10 010 $ ; contribution attendue des parents 4 370 $ (ligne du résultat).
+
 ## Tour 02 (portage D, 2026-11-27) — ce qui suit prime sur la suite du plan
 
 - Choix en boutons : `[data-boutons] [data-choix=<valeur>]`, visés par la légende du groupe : pays = `fieldset:has(legend:has-text("Pays des études")) [data-choix="2"]` (1 France, 2 Belgique francophone, 3 Québec, 4 Suisse romande).

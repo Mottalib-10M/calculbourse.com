@@ -25,8 +25,8 @@ export default (l: L): MiniSpec => ({
     const mv = minervalBe(v.rev, pac);
     if (!a.eligible) return {
       verdict: true,
-      reponse: mv.palier !== 'plein' ? T(l, `Pas d’allocation, mais un minerval réduit à ${eur(mv.montant, l)}`, `No allowance, but a reduced fee of ${eur(mv.montant, l)}`) : T(l, 'Pas d’allocation : revenus au-dessus du plafond', 'No allowance: income above the ceiling'),
-      head: [T(l, 'Plafond du ménage', 'Household ceiling'), eur(a.plafond, l, 2)],
+      reponse: mv.palier !== 'plein' ? T(l, `Pas d’allocation ; minerval réduit à ${eur(mv.montant, l)} avec la demande, sinon ${eur(P.be.minerval.plein, l)}`, `No allowance; reduced fee of ${eur(mv.montant, l)} with the application, otherwise ${eur(P.be.minerval.plein, l)}`) : T(l, 'Pas d’allocation : revenus au-dessus du plafond', 'No allowance: income above the ceiling'),
+      head: [T(l, 'Plafond de l’allocation d’études', 'Study-allowance ceiling'), eur(a.plafond, l, 2)],
       rows: [[T(l, `Minerval ${P.annee}`, `${P.annee} tuition fee`), eur(mv.montant, l)]],
       details: [[T(l, 'Dépassement du plafond', 'Over the ceiling by'), eur(a.depasse ?? 0, l, 2)]],
       ensuite: ensuiteMinerval(l, mv.palier),
@@ -34,7 +34,7 @@ export default (l: L): MiniSpec => ({
     return {
       verdict: true,
       reponse: T(l, `Oui : environ ${eur(a.montant, l)} d’allocation`, `Yes: about ${eur(a.montant, l)} of allowance`),
-      head: [T(l, 'Plafond du ménage', 'Household ceiling'), eur(a.plafond, l, 2)],
+      head: [T(l, 'Plafond de l’allocation d’études', 'Study-allowance ceiling'), eur(a.plafond, l, 2)],
       rows: [[T(l, 'Minerval', 'Tuition fee'), eur(mv.montant, l)]],
       details: [[T(l, 'Montant maximum pour ce logement', 'Maximum for this housing'), eur(a.maximum, l, 2)], [T(l, 'Part du maximum versée', 'Share of the maximum paid'), num(a.k, l, 2)], [T(l, 'Complément de distance', 'Distance supplement'), eur(a.complement, l)], [T(l, 'Montants de 2022 indexés', '2022 amounts indexed'), `× ${num(P.be.coef, l, 2)}`]],
       alert: T(l, 'Estimation : la décision de la Direction des allocations d’études fait foi.', 'Estimate: the study-allowance office’s decision is final.'),

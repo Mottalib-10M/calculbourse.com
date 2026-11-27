@@ -185,7 +185,7 @@ describe('4. champ décisif jamais dans le repli', () => {
     }
   });
   it('le repli ne dit plus « facultatif » dans aucune langue', () => {
-    for (const [c, l] of Object.entries(LIBELLES_TRAME)) expect(l.plusDeReglages, c).not.toMatch(/optional|facultati|opcional|freiwillig|facoltativ|opcjonaln|valfri|valgfri|valinnai|isteğe|opsional|προαιρετ|可选|任意|اختياري|선택/i);
+    for (const [c, l] of Object.entries(LIBELLES_TRAME)) expect(l.plusDeReglages(3), c).not.toMatch(/optional|facultati|opcional|freiwillig|facoltativ|opcjonaln|valfri|valgfri|valinnai|isteğe|opsional|προαιρετ|可选|任意|اختياري|선택/i);
   });
   it('specs du site : un champ du repli qui renverse la réponse est marqué `decisif`', async () => {
     const m = await vi.importActual<{ getSpec: (k: string, l: string) => MiniSpec; KINDS?: () => string[] }>('../src/lib/mini-specs');

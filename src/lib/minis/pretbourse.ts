@@ -33,6 +33,7 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Prêt (à rembourser)', 'Loan (to repay)'), cad(r.pret, l)],
         [T(l, 'Aide totale', 'Total aid'), cad(r.pret + r.bourse, l)],
+        ...(auto ? [] : [[T(l, 'Contribution attendue des parents (déduite de l’aide)', 'Parents’ expected contribution (deducted from the aid)'), cad(cp.contribution, l)] as [string, string]]),
       ],
       details: [
         [T(l, 'Dépenses admises (subsistance, matériel, droits)', 'Allowable expenses (living costs, supplies, tuition)'), cad(dep.total, l)],

@@ -111,9 +111,9 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
           {avances.length > 0 && (
             <details data-repli className="group rounded-lg border px-3 py-2" style={{ borderColor: C.border }}>
               <summary className="flex cursor-pointer list-none flex-col text-sm [&::-webkit-details-marker]:hidden">
-                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border bg-white px-3 py-1.5 font-medium" style={{ borderColor: C.link, color: C.link }}>{lib.plusDeReglages}<Chevron /></span>
+                <span data-bouton-repli className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-md border bg-white px-3 py-1.5 font-medium" style={{ borderColor: C.link, color: C.link }}>{lib.plusDeReglages(avances.length)}<Chevron /></span>
                 <span data-actuellement className="mt-1 block text-xs font-normal" style={{ color: C.muted }}>
-                  <span className="block">{lib.actuellement}{dp}</span>
+                  <span className="block">{lib.actuellement(avances.length)}{dp}</span>
                   {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{libelleDp(i.label, lang)} <span className="font-semibold" style={{ color: C.text }}>{valeur(i)}</span></span>)}
                 </span></summary>
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
@@ -141,9 +141,10 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
           </>)}
           {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 pl-2 text-sm font-semibold" style={{ borderColor: '#f59e0b', color: C.text }}>{out.alert}</p>}
           {!masque && <table className="mt-3 w-full text-sm"><tbody>
-            {out.rows.map(([l, x]) => (valeurEnMots(x)
-              ? <tr key={l} style={{ borderTop: `1px solid ${C.border}` }}><td colSpan={2} className="py-1.5 hyphens-auto [overflow-wrap:anywhere]" style={{ color: C.muted }}>{l}<span className="block font-medium" style={{ color: C.text }}>{x}</span></td></tr>
-              : <tr key={l} style={{ borderTop: `1px solid ${C.border}` }}><td className="py-1.5 pr-3 hyphens-auto [overflow-wrap:anywhere]" style={{ color: C.muted }}>{l}</td><td className="tabular-nums py-1.5 text-right [overflow-wrap:break-word]" style={{ color: C.text }}>{x}</td></tr>))}
+            {/* D5 : 1re ligne (l'autre partie de la somme) en valeur, comme MiniSim. */}
+            {out.rows.map(([l, x], n) => { const f = n === 0; return (valeurEnMots(x)
+              ? <tr key={l} data-fort={f ? '' : undefined} className={f ? 'font-semibold' : undefined} style={{ borderTop: `1px solid ${C.border}` }}><td colSpan={2} className="py-1.5 hyphens-auto [overflow-wrap:anywhere]" style={{ color: f ? C.text : C.muted }}>{l}<span className={`block ${f ? '' : 'font-medium'}`} style={{ color: C.text }}>{x}</span></td></tr>
+              : <tr key={l} data-fort={f ? '' : undefined} className={f ? 'font-semibold' : undefined} style={{ borderTop: `1px solid ${C.border}` }}><td className="py-1.5 pr-3 hyphens-auto [overflow-wrap:anywhere]" style={{ color: f ? C.text : C.muted }}>{l}</td><td className="tabular-nums py-1.5 text-right [overflow-wrap:break-word]" style={{ color: C.text }}>{x}</td></tr>); })}
           </tbody></table>}
           {out.note && !masque && <p className="mt-2 text-xs" style={{ color: C.muted }}>{out.note}</p>}
           {ensuite && !masque && <p data-ensuite className="mt-3 rounded-lg border bg-white px-3 py-2 text-sm" style={{ borderColor: C.border, color: C.text }}>

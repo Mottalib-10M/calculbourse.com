@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'rbg', label: T(l, `Revenu brut global ${P.fr.revenusAnnee} du foyer (avis d’impôt ${P.fr.avisAnnee})`, `Household gross income ${P.fr.revenusAnnee} (${P.fr.avisAnnee} tax notice)`), help: T(l, 'Ligne « revenu brut global » de l’avis d’impôt des parents ; s’ils déclarent séparément, additionnez les deux.', '“Revenu brut global” line on the parents’ tax notice; if they file separately, add both.'), def: EX.revenuEur, unit: '€', max: 1000000 },
     { id: 'km', label: T(l, 'Distance entre le domicile familial et l’établissement', 'Distance from the family home to your place of study'), def: EX.distance, unit: 'km', max: 20000 },
     { id: 'autres', label: T(l, 'Autres enfants à charge des parents (sans compter l’étudiant)', 'Other children the parents support (not counting the student)'), def: EX.autresEnfants, max: 15 },
-    { id: 'sup', label: T(l, 'Dont étudiants dans le supérieur', 'Of whom in higher education'), def: 0, max: 15, avance: true },
+    { id: 'sup', label: T(l, 'Parmi ces autres enfants, combien font des études supérieures ?', 'Of these other children, how many are in higher education?'), def: 0, max: 15, avance: true },
     { id: 'handicap', label: T(l, 'Handicap reconnu officiellement (décision de la CDAPH), ou aidant d’un parent handicapé', 'Officially recognised disability (CDAPH decision), or carer of a disabled parent'), def: 1, options: ouiNon(l), choisir: T(l, 'Handicap ou aidant ?', 'Disability or carer?'), avance: true },
     { id: 'om', label: T(l, 'Études en outre-mer', 'Studying in an overseas territory'), def: 1, options: ouiNon(l), choisir: T(l, 'En outre-mer ?', 'Overseas?'), avance: true },
   ],
@@ -27,13 +27,14 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'Bourse sur l’année', 'Grant for the year'), eur(b.annuel, l)],
       rows: [
         [T(l, `Par mois (${b.mois} mensualités)`, `Per month (${b.mois} payments)`), eur(b.mensualite, l, 2)],
-        [T(l, 'Échelon', 'Level'), b.nom],
+        [T(l, `Échelon (de 0 bis, le plus bas, à 7)`, 'Level (from 0 bis, the lowest, to 7)'), b.nom],
       ],
       details: [
-        [T(l, 'Points de charge', 'Dependency points'), num(b.pts, l)],
+        [T(l, 'Points de charge (comptés sur la distance et les enfants à charge)', 'Dependency points (counted on distance and dependent children)'), num(b.pts, l)],
         [b.echelon === 0 ? T(l, 'Revenu en plus avant de perdre la bourse', 'Extra income before losing the grant') : T(l, 'Revenu en plus avant de descendre d’un échelon', 'Extra income before dropping a level'), eur(b.marge, l)],
         ...(b.echelon < 7 ? [[T(l, 'Baisse de revenu qui ferait monter d’un échelon', 'Income drop that would move you up one level'), eur(b.pourMonter, l)] as [string, string]] : []),
       ],
+      ensuite: ensuiteFr(l, b),
       sources: T(l, 'Arrêtés du 26 mars 2026 (JORF du 10 avril 2026) ; circulaire du 13 février 2026.', 'Orders of 26 March 2026 (JORF, 10 April 2026); circular of 13 February 2026.'),
     };
   },

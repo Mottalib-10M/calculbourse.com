@@ -20,11 +20,11 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Par mois', 'Per month'), cad(r.mensualite, l, 2)],
       rows: [
-        [T(l, 'Taux du prêt', 'Loan rate'), pct(r.taux, l, 2)],
         [T(l, 'Intérêts des 6 mois suivant les études', 'Interest for the 6 months after your studies'), cad(r.interetsGrace, l, 2)],
         [T(l, 'Remise de dette', 'Debt remission'), cad(r.remiseMontant, l, 2)],
         [T(l, 'Intérêts sur toute la durée', 'Total interest'), cad(r.interets, l, 2)],
       ],
+      details: [[T(l, 'Taux du prêt', 'Loan rate'), pct(r.taux, l, 2)]],
       note: T(l, `Mensualité constante à taux fixe. Le taux variable suit le taux préférentiel ; la durée se convient avec l’institution financière.`, `Level payment at a fixed rate. A variable rate follows the prime rate; the period is agreed with your financial institution.`),
       sources: T(l, 'Québec.ca : rembourser votre prêt, programme de remise de dette.', 'Québec.ca: repaying your loan, debt remission program.'),
       ensuite: v.remise === 2
