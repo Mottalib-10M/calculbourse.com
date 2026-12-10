@@ -50,7 +50,7 @@
  * - « Details » / « Sources » en boutons avec chevron ; pas de « ?: » ; année sans séparateur (`groupeDe`) ; gros
  *   chiffre sans mot coupé (`tailleTitre`) ; spec mémoïsée (rendus en boucle, défauts 34, 37).
  */
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { localeDe, nombreBrut } from '../../lib/format';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
@@ -76,6 +76,10 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
   const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const saisi = !resultatExemple(touched);
   useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
+  // « Étape suivante » datée (auj()) : rendue après le montage seulement, sinon le HTML du build se périme à chaque
+  // échéance et React signale un écart d'hydratation (#418, diagnostic du 2026-12-10).
+  const [monte, setMonte] = useState(false);
+  useEffect(() => setMonte(true), []);
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
@@ -145,7 +149,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} fort />}
             {out.note && !masque && <p className="mt-2 text-xs text-navy-700">{out.note}</p>}
-            {ensuite && !masque && (
+            {ensuite && !masque && (monte || !ensuite.date) && (
               <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
                 <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
                 {ensuite.lien && <> <a href={ensuite.lien[1]} className={bouton}>{ensuite.lien[0]}</a></>}

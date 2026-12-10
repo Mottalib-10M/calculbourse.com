@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-26';
-export const LAST_UPDATED = '2026-11-26';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fr": "Éditeur de calculateurs indépendants des bourses d'études : bourse sur critères sociaux du CROUS, allocations d'études de la Fédération Wallonie-Bruxelles, minerval, prêts et bourses du Québec", "en": "Publisher of independent student-grant calculators: French CROUS need-based grants, Wallonia-Brussels Federation study allowances and tuition fees, Quebec loans and bursaries"};
 export const AUTHOR_DESC: Record<string, string> = {"fr": "Radif Partners est un éditeur indépendant. Pour Calcul Bourse, il lit les arrêtés et la circulaire publiés au Journal officiel et au Bulletin officiel, l'arrêté du Gouvernement de la Communauté française sur les allocations d'études, le décret-programme de 2026 sur le minerval et la brochure de l'Aide financière aux études du Québec, puis en tire des calculateurs qui fonctionnent dans votre navigateur. Il n'est ni le CROUS, ni la Direction des allocations d'études, ni l'AFE, et ne dépose aucune demande.", "en": "Radif Partners is an independent publisher. For Calcul Bourse it reads the French ministerial orders and circular published in the Journal officiel and Bulletin officiel, the French Community government order on study allowances, the 2026 programme decree on tuition fees and the Quebec Student Financial Assistance brochure, and turns them into calculators that run in your browser. It is not the CROUS, the Belgian study-allowance office or Quebec's AFE, and files no applications."};

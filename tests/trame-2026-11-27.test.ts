@@ -67,6 +67,10 @@ describe('2. étape suivante sous le résultat', () => {
     spec.courant = base({ ensuite: { texte: 'See which countries your income reaches.' } }, { ensuite: { texte: 'Generic.' } });
     for (const C of DEUX) { const h = rendu(C); expect(h).toContain('See which countries your income reaches.'); expect(h).not.toContain('Generic.'); }
   });
+  it('étape suivante datée (date: true) absente du HTML du build : elle se périmerait (diagnostic 2026-12-10)', () => {
+    spec.courant = base({ ensuite: { texte: 'Apply by 31 December.', date: true } });
+    for (const C of DEUX) expect(rendu(C)).not.toContain('Apply by 31 December.');
+  });
   it('kit : <EtapeSuivante>', () => {
     expect(renderToStaticMarkup(createElement(EtapeSuivante, { texte: 'File the form.' }))).toMatch(/data-ensuite="true"[^>]*><span[^>]*>Next step:<\/span> File the form\./);
   });

@@ -70,6 +70,8 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
   const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const saisi = !resultatExemple(touched);
   useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
+  const [monte, setMonte] = useState(false); // « Étape suivante » datée : après le montage seulement (comme MiniSim)
+  useEffect(() => setMonte(true), []);
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
@@ -147,7 +149,7 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
               : <tr key={l} data-fort={f ? '' : undefined} className={f ? 'font-semibold' : undefined} style={{ borderTop: `1px solid ${C.border}` }}><td className="py-1.5 pr-3 hyphens-auto [overflow-wrap:anywhere]" style={{ color: f ? C.text : C.muted }}>{l}</td><td className="tabular-nums py-1.5 text-right [overflow-wrap:break-word]" style={{ color: C.text }}>{x}</td></tr>); })}
           </tbody></table>}
           {out.note && !masque && <p className="mt-2 text-xs" style={{ color: C.muted }}>{out.note}</p>}
-          {ensuite && !masque && <p data-ensuite className="mt-3 rounded-lg border bg-white px-3 py-2 text-sm" style={{ borderColor: C.border, color: C.text }}>
+          {ensuite && !masque && (monte || !ensuite.date) && <p data-ensuite className="mt-3 rounded-lg border bg-white px-3 py-2 text-sm" style={{ borderColor: C.border, color: C.text }}>
             <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
             {ensuite.lien && <> <a href={ensuite.lien[1]} className="underline" style={{ color: C.link }}>{ensuite.lien[0]}</a></>}</p>}
           {out.details && <details data-details className="group mt-3 pt-3 text-sm" style={{ borderTop: `1px solid ${C.border}` }}><summary className={REPLI_STYLE} style={{ borderColor: C.link, color: C.link }}>{lib.details}<Chevron /></summary>

@@ -33,7 +33,8 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
    *  nombre d'enfants, d'yeux), où des boutons n'apportent rien. */
   liste?: boolean }
 /** 2026-11-27 — ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif. */
-export interface Ensuite { texte: string; lien?: [string, string] }
+/** `date` : le texte dépend du jour du lecteur ; il n'est rendu qu'après le montage (sinon le HTML du build se périme). */
+export interface Ensuite { texte: string; lien?: [string, string]; date?: boolean }
 export interface MiniOut { head: [string, string];
   /** 2026-11-27 (D5, testeurs d'eigenanteilrechner.de : « je lis d'abord des codes ») — l'argent payé ou reçu, dans cet
    *  ordre : sous le gros chiffre (ce que la personne paie ou reçoit), l'autre partie de la somme (caisse, État,

@@ -1,0 +1,62 @@
+[
+  {
+    "page": "/fr/bourse-criteres-sociaux/",
+    "chiffre": "Circulaire bourses 2027-2028 (dates DSE, âges, ECTS)",
+    "source": "Bulletin officiel de l'Éducation nationale",
+    "relireLe": "2027-03-01"
+  },
+  {
+    "page": "/fr/bourse-crous/",
+    "chiffre": "Taux et plafonds des bourses 2027-2028 (arrêtés)",
+    "source": "Journal officiel, Légifrance",
+    "relireLe": "2027-04-15"
+  },
+  {
+    "page": "/fr/allocation-etudes/",
+    "chiffre": "Plafonds et minerval FWB 2027-2028 (indexation de mai)",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  },
+  {
+    "page": "/fr/pret-et-bourse/",
+    "chiffre": "Brochure Une aide à votre portée 2027-2028",
+    "source": "Aide financière aux études, Québec.ca",
+    "relireLe": "2027-06-30"
+  },
+  {
+    "page": "/fr/minerval/",
+    "chiffre": "Minerval et plafonds FWB 2027-2028 (« pas encore publiés » sur la page)",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  },
+  {
+    "page": "/en/belgium-study-allowance/",
+    "chiffre": "Montants FWB d'allocation : coefficient 1,34 estimé sur les plafonds 2026-2027, à remplacer par les montants publiés",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  },
+  {
+    "page": "/en/method/",
+    "chiffre": "Coefficient 1,34 des montants FWB (estimation), à relire avec les montants 2027-2028",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  },
+  {
+    "page": "/fr/methode-et-sources/",
+    "chiffre": "Coefficient 1,34 des montants FWB (estimation), à relire avec les montants 2027-2028",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  },
+  {
+    "page": "/en/belgium-secondary-school-grant/",
+    "chiffre": "Allocation FWB secondaire 2027-2028 (montants estimés par coefficient)",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  },
+  {
+    "page": "/en/belgium-tuition-fee-minerval/",
+    "chiffre": "Minerval FWB 2027-2028",
+    "source": "allocations-etudes.cfwb.be",
+    "relireLe": "2027-07-01"
+  }
+]
